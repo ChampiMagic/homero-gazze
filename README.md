@@ -8,7 +8,7 @@ Con Node 24 actualizado, ejecutá `npm ci` y `npm run dev`. Antes de publicar, c
 
 ## Contenido
 
-- Editá el nombre, el correo y la bio en `src/perfil.ts`. Cambiá `ejemplo` a false cuando sean datos reales.
+- Editá la presentación, el correo profesional y los perfiles públicos en `src/perfil.ts`. La portada, los datos estructurados y la guía de rastreo comparten esta información.
 - Cada archivo de `src/proyectos/` representa un proyecto. Copiá un MDX, asignale un nombre de archivo único en minúsculas sin espacios, editá los campos y guardá el recorte en `public/objetos/<nombre>.webp`. El nombre del archivo define la URL. Usá un orden único.
 - El campo historia aparece en el diálogo y en la página. Podés escribir el caso de estudio en MDX debajo del segundo delimitador. Marcá cada trabajo real con `ejemplo: false`.
 - Los primeros cinco objetos van sobre la mesa. La posición de cada uno se configura en `src/styles.css`. El resto aparece en el cajón.

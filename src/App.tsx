@@ -11,6 +11,9 @@ import {
   PlayIcon,
   CopyIcon,
   CheckIcon,
+  LinkedinLogoIcon,
+  GithubLogoIcon,
+  BriefcaseIcon,
 } from "@phosphor-icons/react";
 import { perfil, destacados } from "./perfil";
 import type { Proyecto } from "./catalogo";
@@ -228,6 +231,7 @@ function Lista({ abrir, proyectos }: Datos & { abrir: (i: number) => void }) {
   );
 }
 
+const iconos = [LinkedinLogoIcon, GithubLogoIcon, BriefcaseIcon];
 function Contacto() {
   const [estado, setEstado] = useState("");
   async function copiar() {
@@ -240,8 +244,11 @@ function Contacto() {
   }
   return (
     <>
-      <h2 id="titulo">Contacto</h2>
-      <p>¿Tenés un proyecto en mente? Escribime.</p>
+      <h2 id="titulo">Hablemos</h2>
+      <h3>
+        {perfil.completo} · {perfil.ubicacion}
+      </h3>
+      <p>{perfil.busqueda}</p>
       <div className="mail">
         <a href={"mailto:" + perfil.mail}>
           {perfil.mail}
@@ -251,10 +258,24 @@ function Contacto() {
           {estado === "Correo copiado" ? <CheckIcon /> : <CopyIcon />}
         </button>
       </div>
-      <small role="status">
-        {estado ||
-          (perfil.mail.endsWith("@example.com") && "Dirección de ejemplo")}
-      </small>
+      <small role="status">{estado}</small>
+      <ul className="redes">
+        {perfil.redes.map(({ nombre, url, detalle }, i) => {
+          const Icon = iconos[i];
+          return (
+            <li key={nombre}>
+              <a href={url} target="_blank" rel="noopener noreferrer">
+                <Icon weight="fill" />
+                <span>
+                  {nombre}
+                  <small>{detalle}</small>
+                </span>
+                <ArrowUpRightIcon />
+              </a>
+            </li>
+          );
+        })}
+      </ul>
     </>
   );
 }
@@ -391,14 +412,14 @@ function Detalle({
             <img className="flor" src="/objetos/logo.webp" alt="" />
             {actual === "bio" ? (
               <>
-                <h2 id="titulo">Soy {perfil.nombre}</h2>
-                <p>
-                  {perfil.ejemplo && "Biografía de ejemplo. "}
-                  {perfil.bio}
-                </p>
-                <p>{perfil.mesa}</p>
+                <h2 id="titulo">Soy {perfil.completo}</h2>
+                <h3>{perfil.titulo}</h3>
+                <Stack value={perfil.stack} />
+                <p>{perfil.bio}</p>
+                <p>{perfil.producto}</p>
+                <p>{perfil.experiencia}</p>
                 <button className="escribime" onClick={() => cambiar("correo")}>
-                  Contacto <ArrowUpRightIcon />
+                  Contactame <ArrowRightIcon />
                 </button>
               </>
             ) : (

@@ -7,16 +7,37 @@ const proyectos = await catalogo();
 ---
 
 <Layout
-  title={"Lo que guardo — Portfolio de " + perfil.completo}
-  description="Una mesa interactiva y un cajón de recuerdos. Explorá los proyectos de Homero Gazze y las historias detrás de cada objeto."
+  title={perfil.completo + " — " + perfil.titulo + " | Lo que guardo"}
+  description={perfil.bio}
   schema={{
     "@type": "WebSite",
-    author: { "@type": "Person", name: perfil.completo },
+    author: {
+      "@type": "Person",
+      name: perfil.completo,
+      jobTitle: "Mobile Engineer",
+      description: perfil.bio,
+      sameAs: perfil.redes.map((r) => r.url),
+      knowsAbout: perfil.stack.split(" · "),
+      email: perfil.mail,
+      homeLocation: { "@type": "Place", name: perfil.ubicacion },
+    },
     hasPart: new URL("/proyectos/", Astro.site).href,
   }}
 >
   <App proyectos={proyectos} client:load />
   <noscript>
+    <article class="perfil-estatico">
+      <h2>{perfil.completo}</h2>
+      <h3>{perfil.titulo}</h3>
+      <p>{perfil.bio}</p>
+      <p>{perfil.producto}</p>
+      <p>{perfil.experiencia}</p>
+      <p>{perfil.busqueda}</p>
+      <a href={"mailto:" + perfil.mail}>{perfil.mail}</a>
+      {perfil.redes.map((r) => (
+        <a href={r.url}>{r.nombre}</a>
+      ))}
+    </article>
     <p class="alternativa">
       <a href="/proyectos/">Explorá los {proyectos.length} proyectos en HTML</a>
     </p>

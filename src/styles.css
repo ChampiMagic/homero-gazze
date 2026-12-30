@@ -266,3 +266,25 @@ dialog[open]:has(>.con-demo){animation:none}
 .con-demo h2{overflow-wrap:anywhere}
 [data-project=small] h2,[data-project=geral] h2,[data-project="2fast2furious"] h2{font-size:clamp(34px,4.1vw,59px)}
 @media(max-width:500px){.filtros{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.filtros button{padding:.35em .25em;min-height:34px}}
+dialog:has(.personal){width:min(92vw,635px)}
+.personal{padding:30px clamp(22px,4vw,44px) 32px}
+.personal .flor{width:48px;margin-bottom:4px}
+.personal h2{font-size:clamp(32px,7.7vw,58px);margin:5px 0 10px}
+.personal h3{font-size:clamp(17px,3.9vw,21px)}
+.personal p{margin:16px 0;font-size:clamp(16px,2vw,18px)}
+.personal .escribime{margin-top:4px;padding:0 20px;min-height:48px;background:#4739bf;color:white;border-radius:28px;font-size:18px;letter-spacing:-.01em}
+.personal .mail{margin:18px 0 0;gap:6px}
+.personal .mail a{min-width:0;user-select:text;font-size:clamp(16px,4.7vw,24px)}
+.personal .mail button{flex-shrink:0}
+.personal [role=status]{display:block;min-height:22px;font-size:14px}
+.redes{list-style:none;padding:0;margin:0}
+.redes a{display:flex;gap:14px;align-items:center;border-top:1px solid #533d2338;padding:11px 4px;font-size:19px;font-weight:750}
+.redes a:hover{background:#ffe68266}
+.redes svg:first-child{font-size:30px;color:#483eb8}
+.redes svg:last-child{margin-left:auto}
+.redes small{display:block;font-size:14px;font-weight:500}
+.perfil-estatico{max-width:650px;margin:auto;padding:22px}
+.perfil-estatico a,.perfil-estatico p{margin:12px 12px 12px 0}
+.redes a{text-decoration:none}
+.redes a:hover span{ text-decoration:underline;text-underline-offset:3px }
+@media(max-width:360px){.personal{padding:18px}.personal .flor{width:36px}.personal p{margin:12px 0;line-height:1.36}}
