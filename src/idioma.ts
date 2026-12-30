@@ -21,7 +21,7 @@ export const profile = {
   ...perfil,
   bio: "I started programming by making games with Unity and C#. Today I build mobile and web products. I co-founded Bloomaut, where I work on the Android and iOS apps and the web frontend.",
   producto:
-    "I like using AI to solve practical problems. In AI News App, I integrated voice commands to search for news. In Mask Detector, I used TensorFlow Lite to detect face masks directly on the phone.",
+    "I studied Artificial Intelligence at Universidad de Palermo for two and a half years without completing the bachelor’s degree. I added voice search to AI News App and used TensorFlow Lite for on-device face mask detection in Mask Detector.",
   experiencia:
     "I led the mobile team at nenes.io, worked with international clients and shipped apps to Google Play and the App Store.",
   busqueda:
