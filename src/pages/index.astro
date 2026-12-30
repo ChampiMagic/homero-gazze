@@ -14,10 +14,10 @@ const proyectos = await catalogo();
     author: {
       "@type": "Person",
       name: perfil.completo,
-      jobTitle: "Mobile Engineer",
+      jobTitle: "Software Engineer",
       description: perfil.bio,
       sameAs: perfil.redes.map((r) => r.url),
-      knowsAbout: perfil.stack.split(" · "),
+      knowsAbout: perfil.areas.flatMap(([, stack]) => stack.split(" · ")),
       email: perfil.mail,
       homeLocation: { "@type": "Place", name: perfil.ubicacion },
     },
@@ -33,6 +33,11 @@ const proyectos = await catalogo();
       <p>{perfil.producto}</p>
       <p>{perfil.experiencia}</p>
       <p>{perfil.busqueda}</p>
+      {perfil.cv.map((cv) => (
+        <a href={cv.url} download hreflang={cv.lang}>
+          CV · {cv.idioma}
+        </a>
+      ))}
       <a href={"mailto:" + perfil.mail}>{perfil.mail}</a>
       {perfil.redes.map((r) => (
         <a href={r.url}>{r.nombre}</a>

@@ -1,0 +1,245 @@
+dialog:has(.credencial) {
+  width: min(94vw, 860px);
+  max-height: 94dvh;
+  border-radius: 22px;
+}
+.credencial {
+  --tinta: #4436af;
+  --pad: clamp(20px, 4vw, 38px);
+  padding: 0 var(--pad) 28px;
+  background: #fff9e9;
+}
+.credencial .cerrar {
+  top: 7px;
+  right: 10px;
+  color: white;
+  background: transparent;
+}
+.credencial .cerrar:hover {
+  background: #ffffff30;
+}
+.banda {
+  height: 58px;
+  background: var(--tinta);
+  color: white;
+  margin: 0 calc(-1 * var(--pad));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 var(--pad);
+  text-transform: uppercase;
+  font: 700 12px Outfit;
+  letter-spacing: 0.13em;
+}
+.banda img {
+  width: 29px;
+  filter: invert(1);
+}
+.banda:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  width: 76px;
+  height: 12px;
+  border-radius: 30px;
+  background: #201762;
+  box-shadow:
+    0 1px 0 #ffffff66,
+    inset 0 2px 3px #11093e;
+}
+.identidad {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin: 22px 0;
+}
+.retrato {
+  width: 125px;
+  height: 132px;
+  object-fit: cover;
+  border: 6px solid white;
+  box-shadow: 0 4px 10px #4e341a38;
+  rotate: -4deg;
+  flex: none;
+}
+.credencial h2 {
+  font:
+    400 clamp(40px, 6vw, 64px)/1 Lilita,
+    Outfit,
+    sans-serif;
+  letter-spacing: -0.03em;
+  margin: 0 0 6px;
+}
+.identidad h3 {
+  color: var(--tinta);
+  font: 700 clamp(18px, 2.6vw, 24px)/1.1 Outfit;
+  letter-spacing: -0.025em;
+}
+.ubicacion {
+  margin-top: 8px;
+  font-size: 16px;
+}
+.descargas {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-block: 1px dashed #978c6e;
+  font-weight: 700;
+}
+.descargas strong {
+  margin-right: 6px;
+  font-size: 18px;
+}
+.descargas small {
+  font-size: 12px;
+  background: #f0e6c8;
+  padding: 3px 5px;
+  border-radius: 4px;
+}
+.descargas a,
+.descargas button {
+  padding: 0 16px;
+  min-height: 44px;
+  border-radius: 24px;
+  text-decoration: none;
+  color: var(--tinta);
+  border: 1px solid var(--tinta);
+  justify-content: center;
+}
+.descargas a:hover {
+  background: #e7e0ff;
+}
+.descargas button {
+  background: var(--tinta);
+  color: white;
+  margin-left: auto;
+}
+.descargas button:hover {
+  background: #322782;
+}
+.credencial p {
+  font-size: 17px;
+  line-height: 1.35;
+  margin: 13px 0;
+}
+.columnas {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 36px;
+  margin-top: 20px;
+}
+.columnas h3 {
+  font: 800 23px Outfit;
+  margin-bottom: 12px;
+}
+.columnas ol {
+  list-style: none;
+  margin: 0 0 0 6px;
+  padding: 0;
+  border-left: 2px solid #d4cbee;
+}
+.columnas ol li {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  padding-left: 18px;
+  margin-bottom: 13px;
+}
+.columnas ol li:before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 5px;
+  background: var(--tinta);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.columnas ol span {
+  width: 100%;
+  font-size: 15px;
+}
+.columnas ol small {
+  font-size: 13px;
+  color: #614f35;
+}
+.area {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+.area .tech {
+  margin-top: 4px;
+  gap: 4px;
+}
+.area .tech li {
+  font-size: 13px;
+  padding: 5px 7px;
+}
+.area .tech li:before {
+  display: none;
+}
+@media (max-width: 740px) {
+  .banda:after {
+    display: none;
+  }
+  .columnas {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .identidad {
+    gap: 15px;
+  }
+  .retrato {
+    width: 24vw;
+    height: 28vw;
+    max-width: 120px;
+    max-height: 130px;
+    border-width: 4px;
+  }
+  .credencial h2 {
+    font-size: clamp(27px, 7.65vw, 41px);
+  }
+  .identidad h3 {
+    font-size: clamp(16px, 3.9vw, 21px);
+  }
+  .ubicacion {
+    font-size: 14px;
+  }
+  .descargas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .descargas button {
+    grid-row: 1;
+    grid-column: 2;
+    margin: 0;
+  }
+  .descargas a,
+  .descargas button {
+    padding: 0 5px;
+    font-size: 15px;
+  }
+  .descargas strong {
+    font-size: 15px;
+    margin: 0;
+  }
+  .credencial p {
+    font-size: 16px;
+  }
+}
+@media (max-width: 380px) {
+  .credencial {
+    --pad: 15px;
+  }
+  .descargas small {
+    display: none;
+  }
+  .banda {
+    font-size: 10px;
+  }
+}

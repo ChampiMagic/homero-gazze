@@ -1,3 +1,4 @@
+import { Credencial } from "./Credencial";
 import { Stack } from "./Stack";
 import React, { useState, useEffect, useRef } from "react";
 import {
@@ -358,7 +359,9 @@ function Detalle({
     >
       <article
         data-project={p?.id}
-        className={p ? "ficha con-demo" : "personal"}
+        className={
+          p ? "ficha con-demo" : actual === "bio" ? "credencial" : "personal"
+        }
       >
         <button className="cerrar" aria-label="Cerrar" onClick={cerrar}>
           <XIcon weight="bold" />
@@ -413,24 +416,12 @@ function Detalle({
               </div>
             </div>
           </>
+        ) : actual === "bio" ? (
+          <Credencial contactar={() => cambiar("correo")} />
         ) : (
           <>
             <img className="flor" src="/objetos/logo.webp" alt="" />
-            {actual === "bio" ? (
-              <>
-                <h2 id="titulo">Soy {perfil.completo}</h2>
-                <h3>{perfil.titulo}</h3>
-                <Stack value={perfil.stack} />
-                <p>{perfil.bio}</p>
-                <p>{perfil.producto}</p>
-                <p>{perfil.experiencia}</p>
-                <button className="escribime" onClick={() => cambiar("correo")}>
-                  Contactame <ArrowRightIcon />
-                </button>
-              </>
-            ) : (
-              <Contacto />
-            )}
+            <Contacto />
           </>
         )}
       </article>

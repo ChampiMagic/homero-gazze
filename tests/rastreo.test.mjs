@@ -149,7 +149,7 @@ test("La presentación y el contacto se pueden consultar sin abrir diálogos", a
     )[1],
   );
   assert.equal(author.name, "Homero Gazze");
-  assert.equal(author.jobTitle, "Mobile Engineer");
+  assert.equal(author.jobTitle, "Software Engineer");
   assert.equal(author.sameAs.length, 3);
   assert.ok(html.includes('href="mailto:' + author.email + '"'));
   assert.ok(guia.includes(author.email));
@@ -161,5 +161,22 @@ test("La presentación y el contacto se pueden consultar sin abrir diálogos", a
     assert.doesNotMatch(text, /hola@example.com|Biografía de ejemplo/);
     assert.match(text, /Jetpack Compose/);
     assert.match(text, /nenes\.io/);
+  }
+});
+
+test("El CV general se ofrece en español e inglés y coincide con los PDF del sitio", async () => {
+  const [inicio, guia] = await Promise.all([leer("/"), leer("/llms.txt")]);
+  for (const lang of ["es", "en"]) {
+    const ruta = "/cv/Homero-Gazze-" + lang + ".pdf";
+    assert.ok(inicio.includes('href="' + ruta + '"'));
+    assert.ok(guia.includes(host + ruta));
+    const original = await readFile("public" + ruta);
+    assert.equal(original.subarray(0, 5).toString(), "%PDF-");
+    if (process.env.TEST_SITE) {
+      const r = await fetch(new URL(ruta, process.env.TEST_SITE));
+      assert.equal(r.status, 200);
+      assert.match(r.headers.get("content-type") || "", /application\/pdf/);
+      assert.deepEqual(Buffer.from(await r.arrayBuffer()), original);
+    } else assert.deepEqual(await readFile("dist" + ruta), original);
   }
 });

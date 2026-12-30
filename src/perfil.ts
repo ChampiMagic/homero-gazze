@@ -1,17 +1,31 @@
 export const perfil = {
   nombre: "Homero",
   completo: "Homero Gazze",
-  titulo: "Mobile Engineer · Android Developer",
+  titulo: "Software Engineer · Mobile & Full Stack",
   ubicacion: "Corrientes, Argentina",
   mail: "hgazze0@gmail.com",
-  stack: "Kotlin · Jetpack Compose · SwiftUI · React Native",
-  bio: "Me especializo en Android con Kotlin y Jetpack Compose. Llevo más de cuatro años programando y publiqué apps en Google Play y App Store.",
+  areas: [
+    ["Mobile", "Kotlin · Jetpack Compose · SwiftUI · React Native"],
+    ["Frontend", "React · Next.js · TypeScript"],
+    ["Backend", "Node.js · APIs REST · MongoDB · PostgreSQL"],
+  ],
+  trayectoria: [
+    ["2026 – Hoy", "Bloomaut", "Cofundador y desarrollador"],
+    ["2025 – 2026", "Freelance", "Desarrollo móvil y full stack"],
+    ["2023 – 2024", "nenes.io", "Líder de desarrollo móvil"],
+    ["2022 – 2023", "Notimation", "Desarrollador móvil"],
+  ],
+  cv: [
+    { lang: "es", idioma: "Español", url: "/cv/Homero-Gazze-es.pdf" },
+    { lang: "en", idioma: "English", url: "/cv/Homero-Gazze-en.pdf" },
+  ],
+  bio: "Desde 2022 desarrollo aplicaciones móviles y web. Me gusta trabajar en todo el proceso, desde entender qué necesita una persona hasta poner el producto en sus manos.",
   producto:
-    "Cofundé Bloomaut y desarrollé desde cero las apps de Android e iOS. Ahí trabajé en una experiencia de video que permite preparar un guion, grabar por escenas y revisar cada toma.",
+    "Cofundé Bloomaut, donde desarrollo las apps de Android e iOS y el frontend web. También participo en las decisiones de producto y arquitectura.",
   experiencia:
-    "En nenes.io lideré el desarrollo móvil. Coordiné equipos de hasta seis personas y trabajé en remoto con España y Colombia. Como freelance, adapté y publiqué una actualización de Ludela BA para iOS.",
+    "Lideré el equipo móvil de nenes.io, trabajé con clientes internacionales y publiqué apps en Google Play y App Store.",
   busqueda:
-    "Busco oportunidades remotas como Android Developer o Mobile Engineer. También me interesan roles de frontend con React y Next.js.",
+    "Busco oportunidades remotas en desarrollo móvil y full stack, tanto a tiempo completo como por contrato.",
   redes: [
     {
       nombre: "LinkedIn",
