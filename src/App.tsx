@@ -289,8 +289,8 @@ function Detalle({
       aria-labelledby="titulo"
       onCancel={cerrar}
       onKeyDown={(e) => {
-        if (p && ["ArrowRightIcon", "ArrowLeftIcon"].includes(e.key))
-          avanzar(e.key === "ArrowRightIcon" ? 1 : -1);
+        if (p && ["ArrowRight", "ArrowLeft"].includes(e.key))
+          avanzar(e.key === "ArrowRight" ? 1 : -1);
       }}
       onClick={(e) => {
         if (e.target === ref.current) cerrar();
