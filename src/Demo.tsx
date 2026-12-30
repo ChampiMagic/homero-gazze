@@ -31,14 +31,14 @@ export function Demo({
     <dialog
       className="demo-integrada"
       ref={dialog}
-      aria-label={"Demo de " + nombre}
+      aria-label={"Vista de " + nombre}
       onCancel={(e) => {
         e.preventDefault();
         volver();
       }}
       onKeyDown={(e) => e.stopPropagation()}
     >
-      <iframe ref={frame} title={"Demo de " + nombre} src={url} />
+      <iframe ref={frame} title={"Vista de " + nombre} src={url} />
     </dialog>
   );
 }

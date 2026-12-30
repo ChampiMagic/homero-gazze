@@ -8,7 +8,8 @@ import {
   ListBulletsIcon,
   DotsNineIcon,
   ArrowCounterClockwiseIcon,
-  PlayIcon,
+  ImagesIcon,
+  BrowserIcon,
   CopyIcon,
   CheckIcon,
   LinkedinLogoIcon,
@@ -17,6 +18,7 @@ import {
 } from "@phosphor-icons/react";
 import { perfil, destacados } from "./perfil";
 import type { Proyecto } from "./catalogo";
+import { accion } from "./visor";
 import { Demo } from "./Demo";
 import { Cajon } from "./Cajon";
 type Pieza = Pick<Proyecto, "id" | "nombre" | "tipo" | "objeto">;
@@ -356,7 +358,7 @@ function Detalle({
     >
       <article
         data-project={p?.id}
-        className={p ? "ficha" + (p.demo ? " con-demo" : "") : "personal"}
+        className={p ? "ficha con-demo" : "personal"}
       >
         <button className="cerrar" aria-label="Cerrar" onClick={cerrar}>
           <XIcon weight="bold" />
@@ -381,13 +383,17 @@ function Detalle({
               <strong>{p.rol}</strong>
               {p.stack && <Stack value={p.stack} />}
               <div className="acciones">
-                {p.demo && (
+                {p.visor && (
                   <button className="probar" onClick={() => setDemo(true)}>
-                    <PlayIcon weight="fill" />
-                    {p.recorrido ? "Ver recorrido" : "Probar demo"}
+                    {p.visor.formato === "web" ? (
+                      <BrowserIcon />
+                    ) : (
+                      <ImagesIcon />
+                    )}
+                    {accion(p.visor)}
                   </button>
                 )}
-                <a className="enlace" href={p.url}>
+                <a className={p.visor ? "enlace" : "probar"} href={p.url}>
                   Ver ficha completa <ArrowUpRightIcon />
                 </a>
               </div>
@@ -428,8 +434,8 @@ function Detalle({
           </>
         )}
       </article>
-      {demo && p?.demo && (
-        <Demo nombre={p.nombre} url={p.demo} volver={volver} />
+      {demo && p?.visor && (
+        <Demo nombre={p.nombre} url={"/demos/" + p.id + "/"} volver={volver} />
       )}
     </dialog>
   );

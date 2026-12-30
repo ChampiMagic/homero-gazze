@@ -51,18 +51,70 @@ test("El índice enlaza cada ficha sin ejecutar JavaScript", async () => {
     await readFile("public/objetos/" + id + ".webp");
   }
 });
-test("Cada proyecto principal ofrece tecnologías, ficha y demo", async () => {
-  for (const id of ["bloomaut", "maular", "scrumit", "agents", "bill-travel"]) {
-    const url = "/demos/" + id + "/";
-    const html = await leer("/proyectos/" + id + "/");
-    assert.ok(html.includes('href="' + url + '"'));
-    assert.match(html, /aria-label="Tecnologías del proyecto"/);
-    const demo = await leer(url);
-    assert.ok(demo.includes("Reiniciar demo"));
+test("Solo se muestran sitios originales o imágenes con fuente", async () => {
+  const sitios = {
+    "corrientes-viva": "https://corrientes-viva.vercel.app/",
+    maular: "https://maular-landing.vercel.app/",
+  };
+  const galerias = {
+    bloomaut: 8,
+    geral: 5,
+    scrumit: 3,
+    laposta: 2,
+    kantina: 1,
+    "2fast2furious": 1,
+  };
+  for (const archivo of await readdir("src/proyectos")) {
+    const id = archivo.replace(/\.mdx$/, "");
+    const ficha = await leer("/proyectos/" + id + "/");
+    assert.match(ficha, /aria-label="Tecnologías del proyecto"/);
+    assert.doesNotMatch(
+      ficha,
+      /Probar demo|Ver recorrido|simulación|datos ficticios/i,
+    );
+    const ruta = "/demos/" + id + "/";
+    assert.equal(
+      ficha.includes('href="' + ruta + '"'),
+      Boolean(sitios[id] || galerias[id]),
+      id,
+    );
+    if (!sitios[id] && !galerias[id]) {
+      if (!process.env.TEST_SITE)
+        assert.ok(
+          (await leer(ruta)).includes("url=/proyectos/" + id + "/"),
+          id,
+        );
+      continue;
+    }
+    const html = await leer(ruta);
+    assert.doesNotMatch(html, /Reiniciar demo|Simulación web|\.demo</);
+    if (sitios[id]) {
+      assert.ok(html.includes('src="' + sitios[id] + '"'), id);
+      assert.ok(html.includes("<iframe"), id);
+    } else {
+      assert.ok(!html.includes("<iframe"), id);
+      const imgs = Array.from(
+        html.matchAll(/<img [^>]*src="(\/capturas\/[^"]+)"/g),
+        (m) => m[1],
+      );
+      assert.equal(imgs.length, galerias[id], id);
+      for (const path of imgs) {
+        assert.ok(path.startsWith("/capturas/" + id + "/"));
+        assert.ok((await readFile("public" + path)).length > 1000);
+        if (process.env.TEST_SITE) {
+          const res = await fetch(new URL(path, process.env.TEST_SITE), {
+            method: "HEAD",
+          });
+          assert.ok(
+            res.ok && res.headers.get("content-type")?.startsWith("image/"),
+            path,
+          );
+        }
+      }
+    }
   }
 });
-
-test("El cajón conserva la prioridad, las tecnologías y el tipo de experiencia", async () => {
+test("El cajón conserva la prioridad editorial", async () => {
   const ids = [
     "small",
     "geral",
@@ -87,20 +139,6 @@ test("El cajón conserva la prioridad, las tecnologías y el tipo de experiencia
     (m) => m[1],
   );
   assert.deepEqual(orden.slice(5), ids);
-  for (const id of ids) {
-    const ficha = await leer("/proyectos/" + id + "/");
-    assert.ok(ficha.includes('href="/demos/' + id + '/"'), id);
-    assert.match(ficha, /aria-label="Tecnologías del proyecto"/);
-    const documental = ["ludela", "face-recognition"].includes(id);
-    assert.ok(ficha.includes(documental ? "Ver recorrido" : "Probar demo"), id);
-    const demo = await leer("/demos/" + id + "/");
-    assert.ok(demo.includes("Reiniciar demo"), id);
-    assert.ok(demo.replaceAll("<!-- -->", "").includes("0 de 3 pasos"), id);
-    assert.ok(
-      demo.includes(documental ? "Recorrido documental" : "Demo interactiva"),
-      id,
-    );
-  }
 });
 
 test("La presentación y el contacto se pueden consultar sin abrir diálogos", async () => {

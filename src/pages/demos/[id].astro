@@ -1,15 +1,19 @@
 ---
 import { catalogo } from "../../catalogo";
-import Simulator from "../../demos/Simulator";
-import "../../bill/demo.css";
-import "../../stack.css";
-import "../../demos/apps.css";
+import "../../visor.css";
 export async function getStaticPaths() {
-  return (await catalogo())
-    .filter((p) => p.demo && p.id !== "bill-travel")
-    .map((p) => ({ params: { id: p.id }, props: { project: p } }));
+  return (await catalogo()).map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }));
 }
 const { project } = Astro.props;
+const { visor: v, nombre, url } = project;
+if (!v) return Astro.redirect(url, 301);
+const live = v.formato === "web";
+const fotos = v.formato === "web" ? [] : v.imagenes;
+const desktop = live || v.formato === "escritorio";
+const vinculo = v.sitio;
 ---
 
 <html lang="es-AR">
@@ -17,10 +21,136 @@ const { project } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>{project.nombre} · Demo interactiva de Homero Gazze</title>
+    <title>{nombre} · {v.fuente}</title>
   </head>
-  <body>
-    <Simulator project={project} client:load />
-    <noscript>Activá JavaScript para probar la demo.</noscript>
+  <body class={v.formato}>
+    <header>
+      <a class="back" href={url}>
+        ← Volver a la ficha
+      </a>
+      {vinculo && (
+        <a
+          class="external"
+          href={vinculo}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {live || desktop ? "Abrir sitio" : "Ver fuente"} ↗
+        </a>
+      )}
+    </header>
+    <main>
+      <div class="caption">
+        <h1>{nombre}</h1>
+        <span>
+          {live
+            ? "En vivo"
+            : v.formato === "material"
+              ? "Material original"
+              : fotos.length === 1
+                ? "Captura original"
+                : "Capturas originales"}{" "}
+          · {v.fuente}
+        </span>
+      </div>
+      <section class="display" aria-label={nombre}>
+        {desktop && (
+          <div class="chrome">
+            <i aria-hidden="true"></i>
+            <span>{vinculo && new URL(vinculo).hostname}</span>
+          </div>
+        )}
+        {live ? (
+          <iframe
+            title={v.fuente}
+            src={v.sitio}
+            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+            referrerpolicy="no-referrer"
+          ></iframe>
+        ) : (
+          <div class="slides">
+            {fotos.map(({ archivo, texto }, i) => (
+              <a
+                href={archivo}
+                hidden={i !== 0}
+                target="_blank"
+                rel="noopener"
+                aria-label={"Abrir imagen original · " + texto}
+              >
+                <img
+                  src={archivo}
+                  alt={texto}
+                  loading={i === 0 ? "eager" : "lazy"}
+                />
+              </a>
+            ))}
+          </div>
+        )}
+      </section>
+      {!live && (
+        <footer>
+          {fotos.length > 1 && (
+            <button aria-label="Anterior" id="prev">
+              ←
+            </button>
+          )}
+          <span aria-live="polite" id="counter">
+            {fotos.length > 1 ? "1 / " + fotos.length + " · " : ""}
+            {fotos[0].texto}
+          </span>
+          {fotos.length > 1 && (
+            <button aria-label="Siguiente" id="next">
+              →
+            </button>
+          )}
+        </footer>
+      )}
+    </main>
+    <script>
+      const back = document.querySelector<HTMLAnchorElement>(".back")!;
+      if (window.parent !== window)
+        back.onclick = (e) => {
+          e.preventDefault();
+          window.parent.postMessage("demo:volver", location.origin);
+        };
+      const slides = Array.from(
+        document.querySelectorAll<HTMLAnchorElement>(".slides a"),
+      );
+      let index = 0;
+      function change(n: number) {
+        if (slides.length < 2) return;
+        slides[index].hidden = true;
+        index = (index + n + slides.length) % slides.length;
+        const slide = slides[index];
+        slide.hidden = false;
+        document.getElementById("counter")!.textContent =
+          index +
+          1 +
+          " / " +
+          slides.length +
+          " · " +
+          slide.querySelector("img")!.alt;
+      }
+      document
+        .getElementById("prev")
+        ?.addEventListener("click", () => change(-1));
+      document
+        .getElementById("next")
+        ?.addEventListener("click", () => change(1));
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") back.click();
+        if (e.key === "ArrowLeft") change(-1);
+        if (e.key === "ArrowRight") change(1);
+      });
+      let x = 0;
+      const gallery = document.querySelector<HTMLElement>(".slides");
+      gallery?.addEventListener("touchstart", (e) => {
+        x = e.touches[0].clientX;
+      });
+      gallery?.addEventListener("touchend", (e) => {
+        const diff = e.changedTouches[0].clientX - x;
+        if (Math.abs(diff) > 55) change(diff < 0 ? 1 : -1);
+      });
+    </script>
   </body>
 </html>

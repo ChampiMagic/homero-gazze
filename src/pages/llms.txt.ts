@@ -6,7 +6,7 @@ export const GET: APIRoute = async ({ site }) => {
   const lineas = [
     "# " + perfil.completo + " — Lo que guardo",
     "",
-    "> Portfolio interactivo en español. Las demos usan datos ficticios. Cada ficha detalla el alcance del proyecto.",
+    "> Portfolio interactivo en español. Cada ficha detalla el alcance del proyecto.",
     "",
     perfil.titulo + " · " + perfil.ubicacion,
     perfil.bio,

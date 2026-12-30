@@ -11,15 +11,38 @@ export const collections = {
       nombre: texto,
       tipo: texto,
       categoria: texto.optional(),
-      recorrido: z.boolean().optional(),
+
       objeto: texto,
       intro: texto,
       historia: texto,
       rol: texto,
       stack: texto.optional(),
-      demo: z
-        .string()
-        .regex(/^\/demos\/[a-z0-9-]+\/$/)
+      visor: z
+        .union([
+          z.object({
+            formato: z.literal("web"),
+            fuente: texto,
+            sitio: z.enum([
+              "https://maular-landing.vercel.app/",
+              "https://corrientes-viva.vercel.app/",
+            ]),
+          }),
+          z.object({
+            formato: z.enum(["escritorio", "movil", "material"]),
+            fuente: texto,
+            sitio: z.url().startsWith("https://").optional(),
+            imagenes: z
+              .array(
+                z.object({
+                  archivo: texto.regex(
+                    /^\/capturas\/[a-z0-9-]+\/\d+\.(png|jpg)$/,
+                  ),
+                  texto: texto,
+                }),
+              )
+              .min(1),
+          }),
+        ])
         .optional(),
     }),
   }),

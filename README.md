@@ -19,8 +19,14 @@ Desde la portada hay un enlace HTML a /proyectos/ y desde allí a cada ficha. El
 
 ## Cajón de recuerdos
 
-El campo `categoria` de cada MDX alimenta los filtros. La vista inicial y la navegación dentro de cada filtro conservan el orden editorial de `orden`. Para las fichas documentales usá `recorrido: true`.
+El campo `categoria` de cada MDX alimenta los filtros. La vista inicial y la navegación dentro de cada filtro conservan el orden editorial de `orden`.
 
-La ruta `/demos/<id>/` carga la experiencia registrada en `src/demos/Drawer.tsx`. Cada entrada define componente, ícono, color, introducción y tres objetivos. El componente recibe `mark` para señalar los objetivos completados con índices de 0 a 2. El simulador monta la experiencia de nuevo al reiniciar. Usá únicamente datos de prueba y explicá en la ficha qué partes se simulan.
+## Material visual
 
-Al modificar el catálogo, revisá la prioridad esperada en `tests/rastreo.test.mjs`. Probá abrir el cajón, aplicar un filtro, cambiar de ficha con las flechas, completar la guía, reiniciar y regresar al mismo objeto en móvil y escritorio.
+Sin `visor` se muestran la ficha y sus referencias. La antigua ruta `/demos/<id>/` redirige a la ficha. No agregar simuladores ni interfaces reconstruidas.
+
+- `web` carga el sitio original en un marco de escritorio. Verificá que admita incrustación y que corresponda al proyecto antes de incluir su URL en el esquema.
+- `movil`, `escritorio` y `material` usan archivos originales de `public/capturas/<id>/`, cada uno con su descripción y una fuente común. Conservá el encuadre y evitá datos personales.
+- Marketing con Geral y LaPosta usan capturas directas de los sitios enlazados a 1440 × 900. Bloomaut proviene de App Store, Kantina de su README público y 2Fast2Furious del portfolio previo. Las láminas de Scrumit provienen de los recursos de su landing (section3-image, section2 y section1-app).
+
+Al modificar el catálogo, actualizá las expectativas en `tests/rastreo.test.mjs` y comprobá la navegación en escritorio y móvil.
