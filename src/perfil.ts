@@ -19,7 +19,7 @@ export const perfil = {
     { lang: "es", idioma: "Español", url: "/cv/Homero-Gazze-es.pdf" },
     { lang: "en", idioma: "English", url: "/cv/Homero-Gazze-en.pdf" },
   ],
-  bio: "Desde 2022 desarrollo aplicaciones móviles y web. Me gusta trabajar en todo el proceso, desde entender qué necesita una persona hasta poner el producto en sus manos.",
+  bio: "Empecé a programar creando videojuegos con Unity y C#. En 2Fast2Furious, el desafío era esquivar obstáculos a contrarreloj. Hoy desarrollo apps móviles y web.",
   producto:
     "Cofundé Bloomaut, donde desarrollo las apps de Android e iOS y el frontend web. También participo en las decisiones de producto y arquitectura.",
   experiencia:
