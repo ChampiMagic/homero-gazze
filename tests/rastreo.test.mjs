@@ -102,3 +102,26 @@ test("El cajón conserva la prioridad, las tecnologías y el tipo de experiencia
     );
   }
 });
+
+test("La presentación y el contacto se pueden consultar sin abrir diálogos", async () => {
+  const [html, guia] = await Promise.all([leer("/"), leer("/llms.txt")]);
+  const { author } = JSON.parse(
+    html.match(
+      /<script[^>]+type="application\/ld\+json"[^>]*>(.*?)<\/script>/s,
+    )[1],
+  );
+  assert.equal(author.name, "Homero Gazze");
+  assert.equal(author.jobTitle, "Mobile Engineer");
+  assert.equal(author.sameAs.length, 3);
+  assert.ok(html.includes('href="mailto:' + author.email + '"'));
+  assert.ok(guia.includes(author.email));
+  for (const url of author.sameAs) {
+    assert.ok(html.includes('href="' + url + '"'));
+    assert.ok(guia.includes(url));
+  }
+  for (const text of [html, guia]) {
+    assert.doesNotMatch(text, /hola@example.com|Biografía de ejemplo/);
+    assert.match(text, /Jetpack Compose/);
+    assert.match(text, /nenes\.io/);
+  }
+});
