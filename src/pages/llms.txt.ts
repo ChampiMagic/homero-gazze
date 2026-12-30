@@ -6,7 +6,7 @@ export const GET: APIRoute = async ({ site }) => {
   const lineas = [
     "# " + perfil.completo + " — Lo que guardo",
     "",
-    "> Portfolio interactivo en español. Los ejemplos son ficticios y no acreditan experiencia profesional.",
+    "> Portfolio interactivo en español. Las demos usan datos ficticios. Cada ficha detalla el alcance del proyecto.",
     ...(perfil.ejemplo
       ? ["La biografía y el contacto de la portada son de ejemplo."]
       : [perfil.bio, perfil.mail]),
