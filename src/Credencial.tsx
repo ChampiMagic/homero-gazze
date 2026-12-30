@@ -4,6 +4,25 @@ import { perfil as spanish } from "./perfil";
 import { Stack } from "./Stack";
 import "./credencial.css";
 
+function ProjectText({ text }: { text: string }) {
+  const ids: Record<string, string> = {
+    "AI News App": "ai-news",
+    "Mask Detector": "mask-detector",
+  };
+  return (
+    <p>
+      {text.split(/(AI News App|Mask Detector)/).map((part, i) =>
+        ids[part] ? (
+          <a key={i} href={"/proyectos/" + ids[part] + "/"}>
+            {part}
+          </a>
+        ) : (
+          part
+        ),
+      )}
+    </p>
+  );
+}
 export function Credencial({ contactar }: { contactar: () => void }) {
   const en = useEnglish(),
     perfil = en ? profile : spanish;
@@ -49,8 +68,8 @@ export function Credencial({ contactar }: { contactar: () => void }) {
           {en ? "Contact me" : "Contactame"} <ArrowUpRightIcon weight="bold" />
         </button>
       </div>
-      <p>{perfil.bio}</p>
-      <p>{perfil.producto}</p>
+      <ProjectText text={perfil.bio} />
+      <ProjectText text={perfil.producto} />
       <p>{perfil.experiencia}</p>
       <div className="columnas">
         <section>

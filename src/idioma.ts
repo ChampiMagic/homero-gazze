@@ -19,14 +19,17 @@ export function translation(id: string) {
 }
 export const profile = {
   ...perfil,
-  bio: "I started programming by making games with Unity and C#. In 2Fast2Furious, the challenge was to dodge obstacles against the clock. Today I build mobile and web apps.",
+  bio: "I started programming by making games with Unity and C#. Today I build mobile and web products. I co-founded Bloomaut, where I work on the Android and iOS apps and the web frontend.",
   producto:
-    "I co-founded Bloomaut, where I build the Android and iOS apps and the web frontend. I also help shape the product and its architecture.",
+    "I like using AI to solve practical problems. In AI News App, I integrated voice commands to search for news. In Mask Detector, I used TensorFlow Lite to detect face masks directly on the phone.",
   experiencia:
     "I led the mobile team at nenes.io, worked with international clients and shipped apps to Google Play and the App Store.",
   busqueda:
     "I’m looking for remote mobile and full-stack development opportunities, both full-time and on contract.",
-  areas: perfil.areas.map(([a, b]) => [a, b.replace("APIs REST", "REST APIs")]),
+  areas: perfil.areas.map(([a, b]) => [
+    a === "IA aplicada" ? "Applied AI" : a,
+    b.replace("APIs REST", "REST APIs"),
+  ]),
   trayectoria: perfil.trayectoria.map(([date, place], i) => [
     date,
     place,

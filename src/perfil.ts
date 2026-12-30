@@ -8,6 +8,7 @@ export const perfil = {
     ["Mobile", "Kotlin · Jetpack Compose · SwiftUI · React Native"],
     ["Frontend", "React · Next.js · TypeScript"],
     ["Backend", "Node.js · APIs REST · MongoDB · PostgreSQL"],
+    ["IA aplicada", "OpenAI API · TensorFlow Lite · Alan AI"],
   ],
   trayectoria: [
     ["2026 – 2027", "Bloomaut", "Cofundador y desarrollador"],
@@ -19,9 +20,9 @@ export const perfil = {
     { lang: "es", idioma: "Español", url: "/cv/Homero-Gazze-es.pdf" },
     { lang: "en", idioma: "English", url: "/cv/Homero-Gazze-en.pdf" },
   ],
-  bio: "Empecé a programar creando videojuegos con Unity y C#. En 2Fast2Furious, el desafío era esquivar obstáculos a contrarreloj. Hoy desarrollo apps móviles y web.",
+  bio: "Empecé a programar creando videojuegos con Unity y C#. Hoy desarrollo productos móviles y web. Cofundé Bloomaut, donde trabajo en las apps de Android e iOS y el frontend web.",
   producto:
-    "Cofundé Bloomaut, donde desarrollo las apps de Android e iOS y el frontend web. También participo en las decisiones de producto y arquitectura.",
+    "Me interesa aplicar la IA a problemas concretos. En AI News App integré comandos de voz para buscar noticias. En Mask Detector usé TensorFlow Lite para detectar barbijos directamente en el teléfono.",
   experiencia:
     "Lideré el equipo móvil de nenes.io, trabajé con clientes internacionales y publiqué apps en Google Play y App Store.",
   busqueda:
