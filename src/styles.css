@@ -256,3 +256,12 @@ dialog[open]:has(>.con-demo){animation:none}
 .mesa .agents img{rotate:12deg}
 .lectura .tech{margin-bottom:18px}
 @media(max-width:700px){.con-demo .acciones{margin-top:12px}.con-demo .texto{padding-top:14px}.con-demo .portada img{height:clamp(95px,17svh,160px);margin:18px 0}.con-demo h2{margin-bottom:10px}}
+.filtros{display:flex;flex-wrap:wrap;gap:4px 8px;padding:4px 1.3cqw 8px}
+.filtros button{font:650 clamp(14px,1.65cqw,21px) Outfit;border:1px solid #69401760;border-radius:30px;padding:.32em .85em}
+.filtros button:hover{background:#ffffff50}
+.filtros [aria-pressed=true]{background:#382310;color:#fff2cf}
+.archivo{align-content:start;grid-auto-rows:max-content}
+@media(min-width:980px){.archivo{grid-template-columns:repeat(4,minmax(0,1fr))}.archivo strong{font-size:2.12cqw}}
+@media(max-width:700px){.filtros{gap:4px}.filtros button{padding:.38em .7em}.archivo strong{font-size:5.5cqw}}
+.con-demo h2{overflow-wrap:anywhere}
+[data-project=small] h2,[data-project=geral] h2,[data-project="2fast2furious"] h2{font-size:clamp(34px,4.1vw,59px)}

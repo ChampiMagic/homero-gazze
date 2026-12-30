@@ -55,7 +55,7 @@ const description =
       {p.stack && <Stack value={p.stack} />}
       {p.demo && (
         <a class="probar" href={p.demo}>
-          Probar demo ↗
+          {p.recorrido ? "Ver recorrido" : "Probar demo"} ↗
         </a>
       )}
       <Content />

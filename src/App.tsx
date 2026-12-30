@@ -363,7 +363,7 @@ function Detalle({
                 {p.demo && (
                   <button className="probar" onClick={() => setDemo(true)}>
                     <PlayIcon weight="fill" />
-                    Probar demo
+                    {p.recorrido ? "Ver recorrido" : "Probar demo"}
                   </button>
                 )}
                 <a className="enlace" href={p.url}>
@@ -416,6 +416,10 @@ function Detalle({
 
 export function App({ proyectos }: Datos) {
   const guardados = proyectos.slice(destacados);
+  const [filtro, filtrar] = useState("Todos");
+  const visibles = guardados.filter(
+    (p) => filtro === "Todos" || p.categoria === filtro,
+  );
   const piezas = piezasMesa(proyectos);
   const [lista, setLista] = useState(false);
   const [actual, cambiar] = useState<Seleccion | null>(null);
@@ -491,18 +495,25 @@ export function App({ proyectos }: Datos) {
       {origen && (
         <Cajon
           origen={origen}
-          guardados={guardados}
-          abrir={(i) => cambiar(i + destacados)}
+          guardados={visibles}
+          filtro={filtro}
+          filtrar={filtrar}
+          categorias={Array.from(
+            new Set(
+              guardados.flatMap((p) => (p.categoria ? [p.categoria] : [])),
+            ),
+          )}
+          abrir={cambiar}
           cerrar={() => setOrigen(null)}
         />
       )}
       {actual !== null && (
         <Detalle
-          proyectos={proyectos}
-          inicio={origen ? destacados : 0}
+          proyectos={origen ? visibles : proyectos}
+          inicio={0}
           cantidad={
             origen
-              ? guardados.length
+              ? visibles.length
               : lista
                 ? proyectos.length
                 : piezas.filter((p) => p.id !== "cajon").length

@@ -6,11 +6,17 @@ import { XIcon } from "@phosphor-icons/react";
 export function Cajon({
   origen,
   guardados,
+  filtro,
+  filtrar,
+  categorias,
   abrir,
   cerrar,
 }: {
   origen: HTMLButtonElement;
   guardados: Proyecto[];
+  filtro: string;
+  filtrar: (f: string) => void;
+  categorias: string[];
   abrir: (i: number) => void;
   cerrar: () => void;
 }) {
@@ -96,7 +102,20 @@ export function Cajon({
             <XIcon weight="bold" />
           </button>
         </div>
-        <ul className="archivo">
+        {categorias.length > 0 && (
+          <div className="filtros" role="group" aria-label="Filtrar proyectos">
+            {["Todos", ...categorias].map((c) => (
+              <button
+                key={c}
+                aria-pressed={filtro === c}
+                onClick={() => filtrar(c)}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+        )}
+        <ul className="archivo" key={filtro}>
           {guardados.map((p, i) => (
             <li
               key={p.id}

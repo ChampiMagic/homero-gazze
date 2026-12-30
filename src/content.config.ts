@@ -10,6 +10,8 @@ export const collections = {
       ejemplo: z.boolean(),
       nombre: texto,
       tipo: texto,
+      categoria: texto.optional(),
+      recorrido: z.boolean().optional(),
       objeto: texto,
       intro: texto,
       historia: texto,
