@@ -1,19 +1,18 @@
-# Lo que guardo
+# Lo que guardo · Homero Gazze
 
-Portfolio interactivo en React y Vite. El archivo HTML independiente funciona sin instalar el proyecto. Esta carpeta contiene el código editable.
-
-## Personalizar
-
-Cambiá los textos y el correo de ejemplo en `src/contenido.js`. Las imágenes están en `public/objetos`. Para conservar la disposición inicial, mantené los nombres de archivo y las proporciones de cada recorte con transparencia. Las posiciones de escritorio y celular están en `src/styles.css`. El título de la pestaña se cambia en `index.html`.
+[Portfolio](https://homero-gazze.vercel.app/) en Astro, React, TypeScript y Motion. Astro genera HTML estático. React activa la mesa, la lista y el cajón en la portada.
 
 ## Desarrollo
 
-Con Node.js y npm, ejecutá `npm ci` y luego `npm run dev`. Abrí la dirección local que indique Vite.
+Con Node 24 actualizado, ejecutá `npm ci` y `npm run dev`. Antes de publicar, corré `npm run check && npm run build && npm test`. Para recorrer la versión compilada usá `npm run preview`. Vercel publica `dist/` desde main.
 
-## Compilar
+## Contenido
 
-Ejecutá `npm run build` para generar la versión web en `dist/client` y `npm run test:sites` para verificar el paquete. Para revisar la compilación usá `npm run preview`. Vercel publica el contenido de `dist/client`.
+- Editá el nombre, el correo y la bio en `src/perfil.ts`. Cambiá `ejemplo` a false cuando sean datos reales.
+- Cada archivo de `src/proyectos/` representa un proyecto. Copiá un MDX, asignale un nombre de archivo único en minúsculas sin espacios, editá los campos y guardá el recorte en `public/objetos/<nombre>.webp`. El nombre del archivo define la URL. Usá un orden único.
+- El campo historia aparece en el diálogo y en la página. Podés escribir el caso de estudio en MDX debajo del segundo delimitador. Marcá cada trabajo real con `ejemplo: false`.
+- Los primeros cinco objetos van sobre la mesa. La posición de cada uno se configura en `src/styles.css`. El resto aparece en el cajón.
 
-## Cajón de recuerdos
+## Rastreo
 
-Los cinco primeros proyectos de `src/contenido.js` se muestran en la mesa. Los siguientes aparecen en el cajón, en el mismo orden. Para agregar uno copiá un registro del cajón, cambiá sus textos y asignale un identificador único, por ejemplo `taller`. Guardá la imagen con fondo transparente en `public/objetos/taller.webp`. La lista, el contador y la navegación se actualizan a partir de ese arreglo. Conservá los identificadores de los cinco objetos iniciales o ajustá sus reglas de posición en el CSS.
+Desde la portada hay un enlace HTML a /proyectos/ y desde allí a cada ficha. El sitemap y /llms.txt se regeneran al compilar. Para verificar producción ejecutá `TEST_SITE=https://homero-gazze.vercel.app npm test`. Si cambia el dominio, actualizá astro.config.mjs, public/robots.txt y el dominio esperado en los tests.

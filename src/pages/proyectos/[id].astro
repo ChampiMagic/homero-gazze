@@ -1,0 +1,58 @@
+---
+import Layout from "../../Layout.astro";
+import { getCollection, render } from "astro:content";
+import { perfil } from "../../perfil";
+export async function getStaticPaths() {
+  return (await getCollection("proyectos")).map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const p = entry.data;
+const image = "/objetos/" + entry.id + ".webp";
+const description =
+  (p.ejemplo ? "Ejemplo ficticio. " : "") + p.intro + " " + p.rol + ".";
+---
+
+<Layout
+  title={p.nombre + " · " + p.tipo + " — " + perfil.completo}
+  description={description}
+  image={image}
+  schema={{
+    "@type": "WebPage",
+    mainEntity: {
+      "@type": "CreativeWork",
+      name: p.nombre,
+      genre: p.tipo,
+      description,
+      image: new URL(image, Astro.site).href,
+      ...(!p.ejemplo && {
+        creator: { "@type": "Person", name: perfil.completo },
+      }),
+    },
+  }}
+>
+  <main class="lectura">
+    <nav>
+      <a href="/">← Mesa</a>
+      <a href="/proyectos/">Todos los proyectos</a>
+    </nav>
+    <article>
+      <img class="pieza" src={image} alt={p.objeto} />
+      <small>
+        {p.tipo}
+        {p.ejemplo && " · Ejemplo ficticio"}
+      </small>
+      <h1>{p.nombre}</h1>
+      <h2>{p.intro}</h2>
+      <p>{p.historia}</p>
+      <p>
+        <strong>Rol</strong> · {p.rol}
+      </p>
+      <Content />
+    </article>
+    <a href="/">{perfil.completo} · Lo que guardo</a>
+  </main>
+</Layout>

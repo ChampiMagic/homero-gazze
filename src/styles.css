@@ -205,3 +205,22 @@ dialog:has(.personal){width:min(92vw,575px)}
   .archivo img{height:16cqw;margin-bottom:2.2cqw}
   .archivo span{font-size:clamp(13px,1.9cqw,15px);letter-spacing:-.03em}
 }
+
+.vista{text-decoration:none;min-height:44px}
+.vista:hover{text-decoration:underline;text-underline-offset:.17em}
+.enlace{display:flex;width:fit-content;margin-top:1rem;font-weight:650}
+.lectura{display:block;max-width:800px;margin:auto;padding:clamp(22px,5vw,56px) 5%;font-size:clamp(17px,2vw,20px);line-height:1.5;overflow-wrap:anywhere}
+.lectura nav{width:100%;justify-content:space-between;font-size:inherit}
+.lectura a,.alternativa a{min-height:44px;font-weight:700;text-underline-offset:4px}
+.lectura h1{width:auto;transform:none;font-size:clamp(52px,10vw,98px);margin:16px 0}
+.lectura h2{font-size:clamp(25px,4vw,36px);line-height:1.15}
+.lectura article{margin:24px auto;padding:clamp(22px,4vw,44px);background:#fff9e5;border-radius:20px;box-shadow:-6px 12px 25px #71350026}
+.lectura p{margin:1em 0}
+.pieza{width:100%;height:clamp(160px,30vh,300px);object-fit:contain;filter:drop-shadow(-6px 11px 5px #81420066);margin-bottom:24px}
+.indice{padding:0;list-style:none}
+.indice a{display:flex;gap:4%;padding:16px 0;border-top:1px solid;text-decoration:none;font-weight:500}
+.indice strong{font:850 1.45em Outfit,sans-serif}
+.indice a:hover strong{text-decoration:underline}
+.indice img{width:18%;object-fit:contain}
+.alternativa{text-align:center;padding:1em}
+@media(scripting:none){.sitio footer,.sitio nav button,.mesa,.composicion>p{display:none}.sitio{min-height:50svh}}

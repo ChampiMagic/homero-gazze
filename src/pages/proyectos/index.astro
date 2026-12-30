@@ -1,0 +1,63 @@
+---
+import Layout from "../../Layout.astro";
+import { catalogo } from "../../catalogo";
+import { perfil } from "../../perfil";
+const proyectos = await catalogo();
+const schema = {
+  "@type": "CollectionPage",
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: proyectos.length,
+    itemListElement: proyectos.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: p.nombre + (p.ejemplo ? " (ejemplo)" : ""),
+      url: new URL(p.url, Astro.site).href,
+    })),
+  },
+};
+---
+
+<Layout
+  title={"Proyectos — " + perfil.completo}
+  description={
+    "Índice de los " +
+    proyectos.length +
+    " proyectos del portfolio de " +
+    perfil.completo +
+    ". Cada ficha explica el objeto, la historia y el rol."
+  }
+  schema={schema}
+>
+  <main class="lectura">
+    <a href="/">← Volver a la mesa</a>
+    <h1>Proyectos</h1>
+    <p>
+      {perfil.completo} · {proyectos.length} recuerdos
+    </p>
+    {proyectos.some((p) => p.ejemplo) && (
+      <p>Las fichas marcadas como ejemplo son ficticias.</p>
+    )}
+    <ul class="indice">
+      {proyectos.map((p) => (
+        <li>
+          <a href={p.url}>
+            <img
+              src={"/objetos/" + p.id + ".webp"}
+              alt={p.objeto}
+              width="90"
+              height="80"
+              loading="lazy"
+            />
+            <div>
+              <strong>{p.nombre}</strong> · {p.tipo}
+              {p.ejemplo && " · Ejemplo"}
+              <br />
+              {p.intro}
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </main>
+</Layout>

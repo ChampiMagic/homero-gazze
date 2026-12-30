@@ -1,0 +1,62 @@
+---
+import "./styles.css";
+import { perfil } from "./perfil";
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  schema: Record<string, unknown>;
+}
+const {
+  title,
+  description,
+  image = "/objetos/logo.webp",
+  schema,
+} = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const cover = new URL(image, Astro.site).href;
+const data = {
+  "@context": "https://schema.org",
+  name: title,
+  description,
+  url,
+  image: cover,
+  inLanguage: "es-AR",
+  ...schema,
+};
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffe682" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/objetos/logo.webp" />
+    <link rel="canonical" href={url} />
+    <link rel="sitemap" href="/sitemap-index.xml" type="application/xml" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      href="/llms.txt"
+      title="Guía del portfolio"
+    />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={cover} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={perfil.completo} />
+    <meta name="twitter:card" content="summary" />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(data).replaceAll("<", "\\u003c")}
+    />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
