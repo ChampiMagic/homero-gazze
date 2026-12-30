@@ -51,3 +51,13 @@ test("El índice enlaza cada ficha sin ejecutar JavaScript", async () => {
     await readFile("public/objetos/" + id + ".webp");
   }
 });
+test("Cada proyecto principal ofrece tecnologías, ficha y demo", async () => {
+  for (const id of ["bloomaut", "maular", "scrumit", "agents", "bill-travel"]) {
+    const url = "/demos/" + id + "/";
+    const html = await leer("/proyectos/" + id + "/");
+    assert.ok(html.includes('href="' + url + '"'));
+    assert.match(html, /aria-label="Tecnologías del proyecto"/);
+    const demo = await leer(url);
+    assert.ok(demo.includes("Reiniciar demo"));
+  }
+});

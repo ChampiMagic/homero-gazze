@@ -1,3 +1,4 @@
+import { Stack } from "../Stack";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeftIcon,
@@ -374,7 +375,7 @@ export default function BillTravel({ offline = false }: { offline?: boolean }) {
             queda para el viaje.
           </p>
           <div className="role">Mobile Developer · 2023</div>
-          <div className="stack">React Native · TypeScript · Redux</div>
+          <Stack value="React Native · TypeScript · Redux Toolkit"/>
           <button
             className="paper"
             title="Usar ticket de ejemplo"

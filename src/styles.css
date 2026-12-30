@@ -26,12 +26,12 @@ h1{font-family:Lilita,Outfit,sans-serif;font-weight:400;letter-spacing:-.022em;w
 .mesa{position:relative;height:47.95cqw;user-select:none;-webkit-user-select:none;isolation:isolate}
 .recuerdo{position:absolute;left:calc(var(--x) + var(--dx));top:calc(var(--y) + var(--dy));width:var(--w);touch-action:none;-webkit-touch-callout:none;transition:top .42s cubic-bezier(.2,.85,.25,1.09),left .42s cubic-bezier(.2,.85,.25,1.09)}
 .recuerdo img{display:block;width:100%;pointer-events:none;filter:drop-shadow(-.26cqw .34cqw .12cqw #61240061) drop-shadow(-1.36cqw 1.92cqw .29cqw #944800a8);transition:transform .25s,filter .25s}
-.sur{--x:3.15%;--y:1.2%;--w:31.1%}
-.cumbre{--x:36.5%;--y:1%;--w:27.4%}
+.bloomaut{--x:3.15%;--y:1.2%;--w:31.1%}
+.maular{--x:36.5%;--y:1%;--w:27.4%}
 .bill-travel{--x:68%;--y:1.6%;--w:30.4%}
-.onda{--x:26.8%;--y:44.3%;--w:18.25%}
-.fotos{--x:49.3%;--y:45.5%;--w:35.2%}
-.cumbre img,.fotos img{filter:drop-shadow(-.18cqw .25cqw .11cqw #612b0060) drop-shadow(-.56cqw 1.15cqw .19cqw #6b3800b6)}
+.scrumit{--x:26.8%;--y:44.3%;--w:18.25%}
+.agents{--x:49.3%;--y:45.5%;--w:35.2%}
+.maular img,.agents img{filter:drop-shadow(-.18cqw .25cqw .11cqw #612b0060) drop-shadow(-.56cqw 1.15cqw .19cqw #6b3800b6)}
 .recuerdo.moviendo{transition:none;cursor:grabbing}
 .recuerdo.moviendo img{transform:scale(1.045) rotate(-3deg);filter:drop-shadow(-1.6cqw 2.4cqw .9cqw #76300085)}
 @media(hover:hover){.recuerdo:hover:not(.moviendo) img{transform:translateY(-.22cqw) scale(1.009)}}
@@ -87,11 +87,11 @@ dialog:has(.personal){width:min(92vw,575px)}
   h1{font-size:14.25cqw}
   .composicion>p{max-width:69%;font-size:clamp(16px,4.5cqw,21px);margin:3.7cqw auto 4.5cqw;text-wrap:balance}
   .mesa{height:119cqw}
-  .sur{--w:47%;--x:3%;--y:1%}
-  .cumbre{--w:43%;--x:54%;--y:4%}
+  .bloomaut{--w:47%;--x:3%;--y:1%}
+  .maular{--w:43%;--x:54%;--y:4%}
   .bill-travel{--w:55%;--x:6%;--y:34%}
-  .onda{--w:31%;--x:65%;--y:32%}
-  .fotos{--w:51%;--x:24%;--y:68%}
+  .scrumit{--w:31%;--x:65%;--y:32%}
+  .agents{--w:51%;--x:24%;--y:68%}
   .etiqueta{display:none}
   footer{position:static;padding:0 4vw 2svh;font-size:clamp(13px,3.65vw,17px)}
   .lista{width:90%;margin-top:6cqw}
@@ -111,11 +111,11 @@ dialog:has(.personal){width:min(92vw,575px)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* Una fila más de recuerdos en el interior del cajón. */
-.mesa:has(.cajon) .sur{--w:29.3%;--x:4.8%;--y:1%}
-.mesa:has(.cajon) .cumbre{--w:26.6%;--x:36.7%}
+.mesa:has(.cajon) .bloomaut{--w:29.3%;--x:4.8%;--y:1%}
+.mesa:has(.cajon) .maular{--w:26.6%;--x:36.7%}
 .mesa:has(.cajon) .bill-travel{--w:29%;--x:67%;--y:1.9%}
-.mesa:has(.cajon) .onda{--x:14%;--y:49%;--w:15.3%}
-.mesa:has(.cajon) .fotos{--x:34%;--y:45.5%;--w:32%}
+.mesa:has(.cajon) .scrumit{--x:5%;--y:48%;--w:28%}
+.mesa:has(.cajon) .agents{--x:37%;--y:49%;--w:26%}
 .cajon{--x:69%;--y:48.5%;--w:26.8%}
 .cajon img{rotate:4deg}
 @media(hover:hover){
@@ -170,11 +170,11 @@ dialog:has(.personal){width:min(92vw,575px)}
   .cabecera-cajon h2{font-size:6cqw}
 }
 @media(max-width:700px){
-  .mesa:has(.cajon) .sur{--w:46%;--x:3%;--y:1%}
-  .mesa:has(.cajon) .cumbre{--w:43%;--x:54%;--y:4%}
-  .mesa:has(.cajon) .bill-travel{--w:51%;--x:5%;--y:34%}
-  .mesa:has(.cajon) .onda{--w:29%;--x:63%;--y:31%}
-  .mesa:has(.cajon) .fotos{--w:45%;--x:4%;--y:68%}
+  .mesa:has(.cajon) .bloomaut{--w:46%;--x:3%;--y:1%}
+  .mesa:has(.cajon) .maular{--w:43%;--x:54%;--y:4%}
+  .mesa:has(.cajon) .bill-travel{--w:46%;--x:3%;--y:36%}
+  .mesa:has(.cajon) .scrumit{--w:43%;--x:54%;--y:38%}
+  .mesa:has(.cajon) .agents{--w:45%;--x:4%;--y:68%}
   .cajon{--w:44%;--x:53%;--y:68%}
   .composicion>p{max-width:85%}
   .cabecera-cajon{padding:3cqw 1.6cqw 3.3cqw;margin:0 1.2cqw 1cqw}
@@ -251,3 +251,8 @@ dialog[open]:has(>.con-demo){animation:none}
  .con-demo .probar{padding:0 13px;min-height:46px}
  .con-demo .enlace{font-size:13px}
 }
+[data-project=agents] h2{font-size:clamp(38px,4.4vw,62px)}
+.mesa .maular img{rotate:9deg}
+.mesa .agents img{rotate:12deg}
+.lectura .tech{margin-bottom:18px}
+@media(max-width:700px){.con-demo .acciones{margin-top:12px}.con-demo .texto{padding-top:14px}.con-demo .portada img{height:clamp(95px,17svh,160px);margin:18px 0}.con-demo h2{margin-bottom:10px}}

@@ -1,0 +1,26 @@
+---
+import { catalogo } from "../../catalogo";
+import Simulator from "../../demos/Simulator";
+import "../../bill/demo.css";
+import "../../stack.css";
+import "../../demos/apps.css";
+export async function getStaticPaths() {
+  return (await catalogo())
+    .filter((p) => p.demo && p.id !== "bill-travel")
+    .map((p) => ({ params: { id: p.id }, props: { project: p } }));
+}
+const { project } = Astro.props;
+---
+
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{project.nombre} · Demo interactiva de Homero Gazze</title>
+  </head>
+  <body>
+    <Simulator project={project} client:load />
+    <noscript>Activá JavaScript para probar la demo.</noscript>
+  </body>
+</html>

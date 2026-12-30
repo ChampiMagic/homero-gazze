@@ -1,3 +1,4 @@
+import { Stack } from "./Stack";
 import React, { useState, useEffect, useRef } from "react";
 import {
   ArrowUpRightIcon,
@@ -292,7 +293,7 @@ function Detalle({
   useEffect(() => {
     const dlg = ref.current!;
     dlg.showModal();
-    const ticket = document.querySelector(".mesa .bill-travel");
+    const ticket = p && document.querySelector(".mesa ." + CSS.escape(p.id));
     if (
       ticket &&
       dlg.querySelector(".con-demo") &&
@@ -333,6 +334,7 @@ function Detalle({
       }}
     >
       <article
+        data-project={p?.id}
         className={p ? "ficha" + (p.demo ? " con-demo" : "") : "personal"}
       >
         <button className="cerrar" aria-label="Cerrar" onClick={cerrar}>
@@ -356,7 +358,7 @@ function Detalle({
               <h3>{p.intro}</h3>
               <p>{p.historia}</p>
               <strong>{p.rol}</strong>
-              {p.stack && <span className="stack-ficha">{p.stack}</span>}
+              {p.stack && <Stack value={p.stack} />}
               <div className="acciones">
                 {p.demo && (
                   <button className="probar" onClick={() => setDemo(true)}>
