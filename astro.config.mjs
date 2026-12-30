@@ -6,5 +6,9 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
   site: "https://homero-gazze.vercel.app",
   trailingSlash: "always",
-  integrations: [react(), mdx(), sitemap()],
+  integrations: [
+    react(),
+    mdx(),
+    sitemap({ filter: (url) => !url.includes("/demos/") }),
+  ],
 });
