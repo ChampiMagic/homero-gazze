@@ -16,3 +16,11 @@ Con Node 24 actualizado, ejecutá `npm ci` y `npm run dev`. Antes de publicar, c
 ## Rastreo
 
 Desde la portada hay un enlace HTML a /proyectos/ y desde allí a cada ficha. El sitemap y /llms.txt se regeneran al compilar. Para verificar producción ejecutá `TEST_SITE=https://homero-gazze.vercel.app npm test`. Si cambia el dominio, actualizá astro.config.mjs, public/robots.txt y el dominio esperado en los tests.
+
+## Cajón de recuerdos
+
+El campo `categoria` de cada MDX alimenta los filtros. La vista inicial y la navegación dentro de cada filtro conservan el orden editorial de `orden`. Para las fichas documentales usá `recorrido: true`.
+
+La ruta `/demos/<id>/` carga la experiencia registrada en `src/demos/Drawer.tsx`. Cada entrada define componente, ícono, color, introducción y tres objetivos. El componente recibe `mark` para señalar los objetivos completados con índices de 0 a 2. El simulador monta la experiencia de nuevo al reiniciar. Usá únicamente datos de prueba y explicá en la ficha qué partes se simulan.
+
+Al modificar el catálogo, revisá la prioridad esperada en `tests/rastreo.test.mjs`. Probá abrir el cajón, aplicar un filtro, cambiar de ficha con las flechas, completar la guía, reiniciar y regresar al mismo objeto en móvil y escritorio.

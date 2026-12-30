@@ -61,3 +61,44 @@ test("Cada proyecto principal ofrece tecnologías, ficha y demo", async () => {
     assert.ok(demo.includes("Reiniciar demo"));
   }
 });
+
+test("El cajón conserva la prioridad, las tecnologías y el tipo de experiencia", async () => {
+  const ids = [
+    "small",
+    "geral",
+    "corrientes-viva",
+    "ludela",
+    "daxes",
+    "soulflow",
+    "kantina",
+    "laposta",
+    "mask-detector",
+    "nequi",
+    "uber",
+    "2fast2furious",
+    "mikkabook",
+    "ai-news",
+    "uniswap",
+    "face-recognition",
+  ];
+  const indice = await leer("/proyectos/");
+  const orden = Array.from(
+    indice.matchAll(/href="\/proyectos\/([a-z0-9-]+)\/"/g),
+    (m) => m[1],
+  );
+  assert.deepEqual(orden.slice(5), ids);
+  for (const id of ids) {
+    const ficha = await leer("/proyectos/" + id + "/");
+    assert.ok(ficha.includes('href="/demos/' + id + '/"'), id);
+    assert.match(ficha, /aria-label="Tecnologías del proyecto"/);
+    const documental = ["ludela", "face-recognition"].includes(id);
+    assert.ok(ficha.includes(documental ? "Ver recorrido" : "Probar demo"), id);
+    const demo = await leer("/demos/" + id + "/");
+    assert.ok(demo.includes("Reiniciar demo"), id);
+    assert.ok(demo.replaceAll("<!-- -->", "").includes("0 de 3 pasos"), id);
+    assert.ok(
+      demo.includes(documental ? "Recorrido documental" : "Demo interactiva"),
+      id,
+    );
+  }
+});
