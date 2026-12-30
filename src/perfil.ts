@@ -22,7 +22,7 @@ export const perfil = {
   ],
   bio: "Empecé a programar creando videojuegos con Unity y C#. Hoy desarrollo productos móviles y web. Cofundé Bloomaut, donde trabajo en las apps de Android e iOS y el frontend web.",
   producto:
-    "Cursé dos años y medio de la Licenciatura en Inteligencia Artificial en la Universidad de Palermo, sin completar la carrera. En AI News App integré búsquedas por voz y en Mask Detector usé TensorFlow Lite para detectar barbijos en el teléfono.",
+    "Cursé dos años y medio de la Licenciatura en Inteligencia Artificial en la Universidad de Palermo, sin completar la carrera.",
   experiencia:
     "Lideré el equipo móvil de nenes.io, trabajé con clientes internacionales y publiqué apps en Google Play y App Store.",
   busqueda:

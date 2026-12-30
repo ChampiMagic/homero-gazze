@@ -243,11 +243,6 @@ dialog:has(.credencial) {
     font-size: 10px;
   }
 }
-.credencial p a {
-  color: var(--tinta);
-  font-weight: 700;
-  text-underline-offset: 3px;
-}
 @media (min-width: 741px) {
   .columnas .area {
     margin-bottom: 6px;
