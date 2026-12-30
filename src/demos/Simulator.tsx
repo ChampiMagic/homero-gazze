@@ -31,7 +31,9 @@ import {
 import { Stack } from "../Stack";
 import type { Proyecto } from "../catalogo";
 type Steps = { mark: (i: number) => void };
+import { drawerSpecs } from "./Drawer";
 const specs = {
+  ...drawerSpecs,
   bloomaut: {
     App: Bloomaut,
     text: "De una clase a tu primera toma. Prepará un guion y ensayalo a tu ritmo con el teleprompter.",
@@ -56,6 +58,10 @@ const specs = {
 export default function Simulator({ project }: { project: Proyecto }) {
   const { id, nombre, rol, stack } = project;
   const { App, text, tasks } = specs[id as keyof typeof specs];
+  const memory = drawerSpecs[id as keyof typeof drawerSpecs];
+  const Icon = memory?.Icon;
+  const browser =
+    project.categoria === "Web" || ["ai-news", "uniswap"].includes(id);
   const [done, setDone] = useState<number[]>([]);
   const [guide, setGuide] = useState(false),
     [wide, setWide] = useState(false),
@@ -108,6 +114,8 @@ export default function Simulator({ project }: { project: Proyecto }) {
       className={
         "stage showcase " +
         id +
+        (memory ? " memory" : "") +
+        (browser ? " browser" : "") +
         (wide ? " expanded" : "") +
         (android ? " android" : "")
       }
@@ -152,7 +160,8 @@ export default function Simulator({ project }: { project: Proyecto }) {
       <main>
         <section className="info">
           <div className="tag">
-            <i /> Demo interactiva
+            <i />{" "}
+            {project.recorrido ? "Recorrido documental" : "Demo interactiva"}
           </div>
           <h1>{nombre}</h1>
           <p>{text}</p>
@@ -162,7 +171,20 @@ export default function Simulator({ project }: { project: Proyecto }) {
         </section>
         <div className="frame">
           <div className="phone">
-            <div className="glass">
+            <div
+              className="glass"
+              style={
+                memory
+                  ? ({ "--accent": memory.color } as React.CSSProperties)
+                  : undefined
+              }
+            >
+              {browser && (
+                <div className="address">
+                  <b>● ● ●</b>
+                  <span>{id}.demo</span>↻
+                </div>
+              )}
               <div className="status">
                 9:41
                 <i />
@@ -174,7 +196,9 @@ export default function Simulator({ project }: { project: Proyecto }) {
               </div>
               <div className="screen" key={version}>
                 <div className="brand">
-                  {id === "bloomaut" ? (
+                  {Icon ? (
+                    <Icon />
+                  ) : id === "bloomaut" ? (
                     <VideoCameraIcon />
                   ) : id === "maular" ? (
                     <GraduationCapIcon />
@@ -204,7 +228,11 @@ export default function Simulator({ project }: { project: Proyecto }) {
         </div>
         <div className="side">{note}</div>
       </main>
-      <div className="disclaimer">Simulación web con datos ficticios</div>
+      <div className="disclaimer">
+        {project.recorrido
+          ? "Recorrido documental · Sin interfaz original"
+          : "Simulación web con datos ficticios"}
+      </div>
       {guide && (
         <button
           aria-label="Cerrar guía"
