@@ -7,11 +7,13 @@ import {
   ListBulletsIcon,
   DotsNineIcon,
   ArrowCounterClockwiseIcon,
+  PlayIcon,
   CopyIcon,
   CheckIcon,
 } from "@phosphor-icons/react";
 import { perfil, destacados } from "./perfil";
 import type { Proyecto } from "./catalogo";
+import { Demo } from "./Demo";
 import { Cajon } from "./Cajon";
 type Pieza = Pick<Proyecto, "id" | "nombre" | "tipo" | "objeto">;
 type Punto = { x: number; y: number };
@@ -272,12 +274,46 @@ function Detalle({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const p = typeof actual === "number" ? proyectos[actual] : undefined;
+  const [demo, setDemo] = useState(false);
+  const volver = React.useCallback(() => setDemo(false), []);
+  useEffect(() => {
+    if (!demo) return;
+    const anterior = history.state;
+    history.pushState({ ...anterior, demo: true }, "");
+    window.addEventListener("popstate", volver);
+    return () => {
+      window.removeEventListener("popstate", volver);
+      if (history.state?.demo) history.back();
+    };
+  }, [demo, volver]);
   const indice = Number(actual);
   const avanzar = (n: number) =>
     cambiar(inicio + ((indice - inicio + n + cantidad) % cantidad));
   useEffect(() => {
     const dlg = ref.current!;
     dlg.showModal();
+    const ticket = document.querySelector(".mesa .bill-travel");
+    if (
+      ticket &&
+      dlg.querySelector(".con-demo") &&
+      ticket.getClientRects().length &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      const start = ticket.getBoundingClientRect();
+      const end = dlg.getBoundingClientRect();
+      const x = start.left + start.width / 2 - end.left - end.width / 2;
+      const y = start.top + start.height / 2 - end.top - end.height / 2;
+      dlg.animate(
+        [
+          {
+            transform: `translate(${x}px,${y}px) scale(${start.width / end.width})`,
+            opacity: 0.1,
+          },
+          { transform: "none", opacity: 1 },
+        ],
+        { duration: 370, easing: "cubic-bezier(.18,.83,.27,1)" },
+      );
+    }
     return () => dlg.close();
   }, []);
   useEffect(() => {
@@ -289,14 +325,16 @@ function Detalle({
       aria-labelledby="titulo"
       onCancel={cerrar}
       onKeyDown={(e) => {
-        if (p && ["ArrowRight", "ArrowLeft"].includes(e.key))
+        if (!demo && p && ["ArrowRight", "ArrowLeft"].includes(e.key))
           avanzar(e.key === "ArrowRight" ? 1 : -1);
       }}
       onClick={(e) => {
         if (e.target === ref.current) cerrar();
       }}
     >
-      <article className={p ? "ficha" : "personal"}>
+      <article
+        className={p ? "ficha" + (p.demo ? " con-demo" : "") : "personal"}
+      >
         <button className="cerrar" aria-label="Cerrar" onClick={cerrar}>
           <XIcon weight="bold" />
         </button>
@@ -318,9 +356,18 @@ function Detalle({
               <h3>{p.intro}</h3>
               <p>{p.historia}</p>
               <strong>{p.rol}</strong>
-              <a className="enlace" href={p.url}>
-                Ver ficha completa <ArrowUpRightIcon />
-              </a>
+              {p.stack && <span className="stack-ficha">{p.stack}</span>}
+              <div className="acciones">
+                {p.demo && (
+                  <button className="probar" onClick={() => setDemo(true)}>
+                    <PlayIcon weight="fill" />
+                    Probar demo
+                  </button>
+                )}
+                <a className="enlace" href={p.url}>
+                  Ver ficha completa <ArrowUpRightIcon />
+                </a>
+              </div>
               <div className="siguiente">
                 <button
                   onClick={() => avanzar(-1)}
@@ -358,6 +405,9 @@ function Detalle({
           </>
         )}
       </article>
+      {demo && p?.demo && (
+        <Demo nombre={p.nombre} url={p.demo} volver={volver} />
+      )}
     </dialog>
   );
 }

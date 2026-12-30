@@ -175,6 +175,11 @@ export default function BillTravel({ offline = false }: { offline?: boolean }) {
   const [view, setView] = useState<View>("home");
   const [selected, setSelected] = useState<Expense>(sample);
   const [done, setDone] = useState([false, false, false]);
+  const [embedded, setEmbedded] = useState(false);
+  useEffect(() => setEmbedded(window.parent !== window), []);
+  function volver() {
+    window.parent.postMessage("demo:volver", "*");
+  }
   const [wide, setWide] = useState(false);
   const [guide, setGuide] = useState(false);
   const [notice, setNotice] = useState("");
@@ -212,15 +217,20 @@ export default function BillTravel({ offline = false }: { offline?: boolean }) {
   useEffect(() => {
     const escape = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        e.preventDefault();
         if (guide) setGuide(false);
         else if (view !== "home")
           setView(view === "edit" || view === "delete" ? "details" : "home");
-        else setWide(false);
+        else if (wide) setWide(false);
+        else if (embedded) {
+          e.preventDefault();
+          volver();
+        }
       }
     };
     window.addEventListener("keydown", escape);
     return () => window.removeEventListener("keydown", escape);
-  }, [guide, view]);
+  }, [guide, view, wide, embedded]);
   function reset() {
     photos.current.forEach((src) => URL.revokeObjectURL(src));
     photos.current.clear();
@@ -317,10 +327,17 @@ export default function BillTravel({ offline = false }: { offline?: boolean }) {
   return (
     <div className={"stage" + (wide ? " expanded" : "")}>
       <div className="tools">
-        <a href={offline ? "https://homero-gazze.vercel.app/" : "/"}>
-          <ArrowLeftIcon weight="bold" />
-          Volver a la mesa
-        </a>
+        {embedded ? (
+          <button className="back" onClick={volver}>
+            <ArrowLeftIcon weight="bold" />
+            Volver a la ficha
+          </button>
+        ) : (
+          <a href={offline ? "https://homero-gazze.vercel.app/" : "/"}>
+            <ArrowLeftIcon weight="bold" />
+            Volver a la mesa
+          </a>
+        )}
         <button
           className="help"
           aria-expanded={guide}

@@ -28,7 +28,7 @@ h1{font-family:Lilita,Outfit,sans-serif;font-weight:400;letter-spacing:-.022em;w
 .recuerdo img{display:block;width:100%;pointer-events:none;filter:drop-shadow(-.26cqw .34cqw .12cqw #61240061) drop-shadow(-1.36cqw 1.92cqw .29cqw #944800a8);transition:transform .25s,filter .25s}
 .sur{--x:3.15%;--y:1.2%;--w:31.1%}
 .cumbre{--x:36.5%;--y:1%;--w:27.4%}
-.ruido{--x:68%;--y:1.6%;--w:30.4%}
+.bill-travel{--x:68%;--y:1.6%;--w:30.4%}
 .onda{--x:26.8%;--y:44.3%;--w:18.25%}
 .fotos{--x:49.3%;--y:45.5%;--w:35.2%}
 .cumbre img,.fotos img{filter:drop-shadow(-.18cqw .25cqw .11cqw #612b0060) drop-shadow(-.56cqw 1.15cqw .19cqw #6b3800b6)}
@@ -89,7 +89,7 @@ dialog:has(.personal){width:min(92vw,575px)}
   .mesa{height:119cqw}
   .sur{--w:47%;--x:3%;--y:1%}
   .cumbre{--w:43%;--x:54%;--y:4%}
-  .ruido{--w:55%;--x:6%;--y:34%}
+  .bill-travel{--w:55%;--x:6%;--y:34%}
   .onda{--w:31%;--x:65%;--y:32%}
   .fotos{--w:51%;--x:24%;--y:68%}
   .etiqueta{display:none}
@@ -113,7 +113,7 @@ dialog:has(.personal){width:min(92vw,575px)}
 /* Una fila más de recuerdos en el interior del cajón. */
 .mesa:has(.cajon) .sur{--w:29.3%;--x:4.8%;--y:1%}
 .mesa:has(.cajon) .cumbre{--w:26.6%;--x:36.7%}
-.mesa:has(.cajon) .ruido{--w:29%;--x:67%;--y:1.9%}
+.mesa:has(.cajon) .bill-travel{--w:29%;--x:67%;--y:1.9%}
 .mesa:has(.cajon) .onda{--x:14%;--y:49%;--w:15.3%}
 .mesa:has(.cajon) .fotos{--x:34%;--y:45.5%;--w:32%}
 .cajon{--x:69%;--y:48.5%;--w:26.8%}
@@ -172,7 +172,7 @@ dialog:has(.personal){width:min(92vw,575px)}
 @media(max-width:700px){
   .mesa:has(.cajon) .sur{--w:46%;--x:3%;--y:1%}
   .mesa:has(.cajon) .cumbre{--w:43%;--x:54%;--y:4%}
-  .mesa:has(.cajon) .ruido{--w:51%;--x:5%;--y:34%}
+  .mesa:has(.cajon) .bill-travel{--w:51%;--x:5%;--y:34%}
   .mesa:has(.cajon) .onda{--w:29%;--x:63%;--y:31%}
   .mesa:has(.cajon) .fotos{--w:45%;--x:4%;--y:68%}
   .cajon{--w:44%;--x:53%;--y:68%}
@@ -224,3 +224,30 @@ dialog:has(.personal){width:min(92vw,575px)}
 .indice img{width:18%;object-fit:contain}
 .alternativa{text-align:center;padding:1em}
 @media(scripting:none){.sitio footer,.sitio nav button,.mesa,.composicion>p{display:none}.sitio{min-height:50svh}}
+
+/* Fichas con demostración interactiva */
+.con-demo .texto{padding-top:46px}
+.con-demo h2{font-size:clamp(48px,5.4vw,76px);margin-bottom:16px}
+.stack-ficha{display:block;margin:5px 0 0;font-size:15px;color:#514b41}
+.con-demo .acciones{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin:24px 0 0}
+.probar,.lectura .probar{background:#5143c2;color:white;font-size:18px;min-height:50px;border-radius:30px;font-weight:750;padding:0 22px;text-decoration:none;transition:transform .15s}
+.probar:hover{background:#392baf;transform:translateY(-2px)}
+.con-demo .enlace{margin:0;font-size:16px;min-height:42px}
+.con-demo .siguiente{margin-top:20px}
+.lectura article h3{margin-top:1.5em}
+dialog.demo-integrada{inset:0;width:100vw;height:100dvh;max-height:none;max-width:none;border-radius:0;background:#ffe682 url('/mesa.webp');margin:0;overflow:hidden}
+.demo-integrada iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:700px){
+ .con-demo .texto{padding-top:18px}
+ .con-demo .portada img{height:clamp(110px,20svh,180px);margin:18px 0 24px}
+ .con-demo .acciones{gap:6px 14px;margin-top:16px}
+ .con-demo .enlace{font-size:14px}
+ .con-demo .probar{padding:0 16px;font-size:16px}
+ .con-demo .siguiente{margin-top:12px}
+}
+dialog[open]:has(>.con-demo){animation:none}
+@media(max-width:420px){
+ .con-demo .acciones{gap:4px 10px}
+ .con-demo .probar{padding:0 13px;min-height:46px}
+ .con-demo .enlace{font-size:13px}
+}

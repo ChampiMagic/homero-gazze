@@ -29,7 +29,7 @@ const description =
       description,
       image: new URL(image, Astro.site).href,
       ...(!p.ejemplo && {
-        creator: { "@type": "Person", name: perfil.completo },
+        contributor: { "@type": "Person", name: perfil.completo },
       }),
     },
   }}
@@ -51,6 +51,12 @@ const description =
       <p>
         <strong>Rol</strong> · {p.rol}
       </p>
+      {p.stack && <p>{p.stack}</p>}
+      {p.demo && (
+        <a class="probar" href={p.demo}>
+          Probar demo ↗
+        </a>
+      )}
       <Content />
     </article>
     <a href="/">{perfil.completo} · Lo que guardo</a>

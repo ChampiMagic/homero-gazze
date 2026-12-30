@@ -14,6 +14,11 @@ export const collections = {
       intro: texto,
       historia: texto,
       rol: texto,
+      stack: texto.optional(),
+      demo: z
+        .string()
+        .regex(/^\/demos\/[a-z0-9-]+\/$/)
+        .optional(),
     }),
   }),
 };

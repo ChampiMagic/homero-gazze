@@ -897,3 +897,6 @@ h1 {
     transition: none;
   }
 }
+.tools .back {
+  margin-right: auto;
+}
