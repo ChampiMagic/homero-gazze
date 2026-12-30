@@ -180,3 +180,21 @@ test("El CV general se ofrece en español e inglés y coincide con los PDF del s
     } else assert.deepEqual(await readFile("dist" + ruta), original);
   }
 });
+
+test("Las traducciones comparten URL con las fichas en español", async () => {
+  const traducciones = JSON.parse(await readFile("src/english.json", "utf8"));
+  const ids = (await readdir("src/proyectos"))
+    .filter((p) => p.endsWith(".mdx"))
+    .map((p) => p.slice(0, -4));
+  assert.deepEqual(Object.keys(traducciones).sort(), ids.sort());
+  const portada = await leer("/");
+  assert.match(portada, /data-language/);
+  assert.match(portada, /navigator.languages/);
+  assert.match(portada, /What I Keep/);
+  for (const id of ids) {
+    const ficha = await leer("/proyectos/" + id + "/");
+    assert.ok(ficha.includes('data-only="en"'), id);
+    assert.ok(ficha.includes('data-only="es"'), id);
+    assert.ok(ficha.includes(traducciones[id].intro), id);
+  }
+});

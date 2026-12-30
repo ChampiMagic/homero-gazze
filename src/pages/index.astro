@@ -1,4 +1,5 @@
 ---
+import Selector from "../Selector.astro";
 import Layout from "../Layout.astro";
 import { App } from "../App";
 import { catalogo } from "../catalogo";
@@ -7,6 +8,7 @@ const proyectos = await catalogo();
 ---
 
 <Layout
+  englishTitle={perfil.completo + " — " + perfil.titulo + " | What I Keep"}
   title={perfil.completo + " — " + perfil.titulo + " | Lo que guardo"}
   description={perfil.bio}
   schema={{
@@ -24,6 +26,9 @@ const proyectos = await catalogo();
     hasPart: new URL("/proyectos/", Astro.site).href,
   }}
 >
+  <div class="home-language">
+    <Selector />
+  </div>
   <App proyectos={proyectos} client:load />
   <noscript>
     <article class="perfil-estatico">

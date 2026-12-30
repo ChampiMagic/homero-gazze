@@ -17,7 +17,8 @@ import {
   GithubLogoIcon,
   BriefcaseIcon,
 } from "@phosphor-icons/react";
-import { perfil, destacados } from "./perfil";
+import { useEnglish, profile, translation } from "./idioma";
+import { perfil as spanish, destacados } from "./perfil";
 import type { Proyecto } from "./catalogo";
 import { accion } from "./visor";
 import { Demo } from "./Demo";
@@ -27,17 +28,23 @@ type Punto = { x: number; y: number };
 type Seleccion = number | "bio" | "correo";
 type Abrir = (valor: number | HTMLButtonElement) => void;
 type Datos = { proyectos: Proyecto[] };
-function piezasMesa(proyectos: Proyecto[]) {
+function piezasMesa(proyectos: Proyecto[], en: boolean) {
   const guardados = proyectos.slice(destacados);
   const piezas: Pieza[] = proyectos.slice(0, destacados);
   if (guardados.length)
     piezas.push({
       id: "cajon",
-      nombre: "Abrir cajón",
+      nombre: en ? "Open drawer" : "Abrir cajón",
       tipo:
         guardados.length +
-        (guardados.length === 1 ? " proyecto más" : " proyectos más"),
-      objeto: "Más proyectos",
+        (guardados.length === 1
+          ? en
+            ? " more project"
+            : " proyecto más"
+          : en
+            ? " more projects"
+            : " proyectos más"),
+      objeto: en ? "More projects" : "Más proyectos",
     });
 
   return piezas;
@@ -151,7 +158,14 @@ function Recuerdo({
           }
         }}
       >
-        <img src={"/objetos/" + item.id + ".webp"} draggable={false} alt="" />
+        <span className="pieza-mesa">
+          <img src={"/objetos/" + item.id + ".webp"} draggable={false} alt="" />
+          {esCajon && (
+            <span className="drawer-label" aria-hidden="true">
+              More projects
+            </span>
+          )}
+        </span>
       </button>
       {tip && (
         <span
@@ -183,6 +197,7 @@ function Mesa({
   reset: number;
   piezas: Pieza[];
 }) {
+  const en = useEnglish();
   const [pos, setPos] = useState<Record<number, Punto>>({});
   const [pila, setPila] = useState<number[]>([]);
   useEffect(() => {
@@ -199,7 +214,9 @@ function Mesa({
     <div
       className="mesa"
       role="group"
-      aria-label="Proyectos destacados y cajón"
+      aria-label={
+        en ? "Featured projects and drawer" : "Proyectos destacados y cajón"
+      }
     >
       {piezas.map((p, i) => (
         <Recuerdo
@@ -236,18 +253,24 @@ function Lista({ abrir, proyectos }: Datos & { abrir: (i: number) => void }) {
 
 const iconos = [LinkedinLogoIcon, GithubLogoIcon, BriefcaseIcon];
 function Contacto() {
+  const en = useEnglish(),
+    perfil = en ? profile : spanish;
   const [estado, setEstado] = useState("");
   async function copiar() {
     try {
       await navigator.clipboard.writeText(perfil.mail);
-      setEstado("Correo copiado");
+      setEstado(en ? "Email copied" : "Correo copiado");
     } catch {
-      setEstado("Seleccioná la dirección para copiarla");
+      setEstado(
+        en
+          ? "Select the address to copy it"
+          : "Seleccioná la dirección para copiarla",
+      );
     }
   }
   return (
     <>
-      <h2 id="titulo">Hablemos</h2>
+      <h2 id="titulo">{en ? "Get in touch" : "Hablemos"}</h2>
       <h3>
         {perfil.completo} · {perfil.ubicacion}
       </h3>
@@ -257,8 +280,15 @@ function Contacto() {
           {perfil.mail}
           <ArrowUpRightIcon />
         </a>
-        <button onClick={copiar} aria-label="Copiar correo">
-          {estado === "Correo copiado" ? <CheckIcon /> : <CopyIcon />}
+        <button
+          onClick={copiar}
+          aria-label={en ? "Copy email" : "Copiar correo"}
+        >
+          {estado === (en ? "Email copied" : "Correo copiado") ? (
+            <CheckIcon />
+          ) : (
+            <CopyIcon />
+          )}
         </button>
       </div>
       <small role="status">{estado}</small>
@@ -297,6 +327,7 @@ function Detalle({
   inicio: number;
   cantidad: number;
 }) {
+  const en = useEnglish();
   const ref = useRef<HTMLDialogElement>(null);
   const p = typeof actual === "number" ? proyectos[actual] : undefined;
   const [demo, setDemo] = useState(false);
@@ -363,7 +394,11 @@ function Detalle({
           p ? "ficha con-demo" : actual === "bio" ? "credencial" : "personal"
         }
       >
-        <button className="cerrar" aria-label="Cerrar" onClick={cerrar}>
+        <button
+          className="cerrar"
+          aria-label={en ? "Close" : "Cerrar"}
+          onClick={cerrar}
+        >
           <XIcon weight="bold" />
         </button>
         {p ? (
@@ -393,17 +428,18 @@ function Detalle({
                     ) : (
                       <ImagesIcon />
                     )}
-                    {accion(p.visor)}
+                    {accion(p.visor, en)}
                   </button>
                 )}
                 <a className={p.visor ? "enlace" : "probar"} href={p.url}>
-                  Ver ficha completa <ArrowUpRightIcon />
+                  {en ? "View project details" : "Ver ficha completa"}{" "}
+                  <ArrowUpRightIcon />
                 </a>
               </div>
               <div className="siguiente">
                 <button
                   onClick={() => avanzar(-1)}
-                  aria-label="Proyecto anterior"
+                  aria-label={en ? "Previous project" : "Proyecto anterior"}
                 >
                   <ArrowLeftIcon />
                 </button>
@@ -411,7 +447,7 @@ function Detalle({
                   {indice - inicio + 1} / {cantidad}
                 </span>
                 <button onClick={() => avanzar(1)}>
-                  Siguiente <ArrowRightIcon />
+                  {en ? "Next" : "Siguiente"} <ArrowRightIcon />
                 </button>
               </div>
             </div>
@@ -432,13 +468,20 @@ function Detalle({
   );
 }
 
-export function App({ proyectos }: Datos) {
+export function App({ proyectos: originales }: Datos) {
+  const en = useEnglish(),
+    perfil = en ? profile : spanish;
+  const proyectos = React.useMemo(
+    () =>
+      en ? originales.map((p) => ({ ...p, ...translation(p.id) })) : originales,
+    [en, originales],
+  );
   const guardados = proyectos.slice(destacados);
   const [filtro, filtrar] = useState("Todos");
   const visibles = guardados.filter(
     (p) => filtro === "Todos" || p.categoria === filtro,
   );
-  const piezas = piezasMesa(proyectos);
+  const piezas = piezasMesa(proyectos, en);
   const [lista, setLista] = useState(false);
   const [actual, cambiar] = useState<Seleccion | null>(null);
   const [reset, setReset] = useState(0);
@@ -456,12 +499,12 @@ export function App({ proyectos }: Datos) {
             setLista(false);
             setReset((n) => n + 1);
           }}
-          aria-label={perfil.nombre + " — Inicio"}
+          aria-label={perfil.nombre + (en ? " — Home" : " — Inicio")}
         >
           <img src="/objetos/logo.webp" alt="" />
           {perfil.nombre}
         </button>
-        <nav aria-label="Principal">
+        <nav aria-label={en ? "Main" : "Principal"}>
           <a
             href="/proyectos/"
             className="vista"
@@ -477,23 +520,36 @@ export function App({ proyectos }: Datos) {
             ) : (
               <ListBulletsIcon weight="bold" />
             )}
-            {lista ? "Ver como mesa" : "Ver como lista"}
+            {lista
+              ? en
+                ? "Desk view"
+                : "Ver como mesa"
+              : en
+                ? "List view"
+                : "Ver como lista"}
           </a>
-          <button onClick={() => cambiar("bio")}>Sobre mí</button>
+          <button onClick={() => cambiar("bio")}>
+            {en ? "About me" : "Sobre mí"}
+          </button>
           <button onClick={() => cambiar("correo")}>
-            Contacto <ArrowUpRightIcon weight="bold" />
+            {en ? "Contact" : "Contacto"} <ArrowUpRightIcon weight="bold" />
           </button>
         </nav>
       </header>
       <main>
         <div className="composicion">
-          <h1>Lo que guardo</h1>
+          <h1>{en ? "What I Keep" : "Lo que guardo"}</h1>
           <p>
             {lista
-              ? proyectos.length + " proyectos para explorar."
+              ? proyectos.length +
+                (en ? " projects to explore." : " proyectos para explorar.")
               : guardados.length
-                ? "Tocá un objeto o abrí el cajón para ver más proyectos."
-                : "Cada objeto es un proyecto. Tocá uno para abrirlo."}
+                ? en
+                  ? "Pick an object or open the drawer to explore more projects."
+                  : "Tocá un objeto o abrí el cajón para ver más proyectos."
+                : en
+                  ? "Each object is a project. Select one to open it."
+                  : "Cada objeto es un proyecto. Tocá uno para abrirlo."}
           </p>
           <div hidden={lista}>
             <Mesa piezas={piezas} abrir={explorar} reset={reset} />
@@ -505,9 +561,9 @@ export function App({ proyectos }: Datos) {
         <footer>
           <button onClick={() => setReset((n) => n + 1)}>
             <ArrowCounterClockwiseIcon weight="bold" />
-            Ordenar la mesa
+            {en ? "Reset desk" : "Ordenar la mesa"}
           </button>
-          <span>Arrastrá para mover</span>
+          <span>{en ? "Drag to move" : "Arrastrá para mover"}</span>
         </footer>
       )}
       {origen && (

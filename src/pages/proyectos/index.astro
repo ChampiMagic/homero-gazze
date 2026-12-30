@@ -1,4 +1,6 @@
 ---
+import Selector from "../../Selector.astro";
+import { translation } from "../../idioma";
 import Layout from "../../Layout.astro";
 import { catalogo } from "../../catalogo";
 import { perfil } from "../../perfil";
@@ -19,6 +21,7 @@ const schema = {
 ---
 
 <Layout
+  englishTitle={"Projects — " + perfil.completo}
   title={"Proyectos — " + perfil.completo}
   description={
     "Índice de los " +
@@ -30,9 +33,14 @@ const schema = {
   schema={schema}
 >
   <main class="lectura">
-    <a href="/">← Volver a la mesa</a>
-    <h1>Proyectos</h1>
-    <p>
+    <nav>
+      <a href="/" data-en="← Back to desk">
+        ← Volver a la mesa
+      </a>
+      <Selector />
+    </nav>
+    <h1 data-en="Projects">Proyectos</h1>
+    <p data-en={perfil.completo + " · " + proyectos.length + " keepsakes"}>
       {perfil.completo} · {proyectos.length} recuerdos
     </p>
     {proyectos.some((p) => p.ejemplo) && (
@@ -45,15 +53,18 @@ const schema = {
             <img
               src={"/objetos/" + p.id + ".webp"}
               alt={p.objeto}
+              data-attr="alt"
+              data-en={translation(p.id).objeto}
               width="90"
               height="80"
               loading="lazy"
             />
             <div>
-              <strong>{p.nombre}</strong> · {p.tipo}
+              <strong>{p.nombre}</strong> ·{" "}
+              <span data-en={translation(p.id).tipo}>{p.tipo}</span>
               {p.ejemplo && " · Ejemplo"}
               <br />
-              {p.intro}
+              <span data-en={translation(p.id).intro}>{p.intro}</span>
             </div>
           </a>
         </li>

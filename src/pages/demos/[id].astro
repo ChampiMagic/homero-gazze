@@ -1,4 +1,7 @@
 ---
+import Idioma from "../../Idioma.astro";
+import Selector from "../../Selector.astro";
+import { label } from "../../visor";
 import { catalogo } from "../../catalogo";
 import "../../visor.css";
 export async function getStaticPaths() {
@@ -18,19 +21,24 @@ const vinculo = v.sitio;
 
 <html lang="es-AR">
   <head>
+    <Idioma />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>{nombre} · {v.fuente}</title>
+    <title
+      data-en={nombre + " · " + label(v.fuente)}
+    >{nombre} · {v.fuente}</title>
   </head>
   <body class={v.formato}>
     <header>
-      <a class="back" href={url}>
+      <a class="back" data-en="← Back to project" href={url}>
         ← Volver a la ficha
       </a>
+      <Selector />
       {vinculo && (
         <a
           class="external"
+          data-en={(live || desktop ? "Open site" : "View source") + " ↗"}
           href={vinculo}
           target="_blank"
           rel="noopener noreferrer"
@@ -42,7 +50,19 @@ const vinculo = v.sitio;
     <main>
       <div class="caption">
         <h1>{nombre}</h1>
-        <span>
+        <span
+          data-en={
+            (live
+              ? "Live"
+              : v.formato === "material"
+                ? "Original material"
+                : fotos.length === 1
+                  ? "Original screenshot"
+                  : "Original screenshots") +
+            " · " +
+            label(v.fuente)
+          }
+        >
           {live
             ? "En vivo"
             : v.formato === "material"
@@ -63,6 +83,8 @@ const vinculo = v.sitio;
         {live ? (
           <iframe
             title={v.fuente}
+            data-en={label(v.fuente)}
+            data-attr="title"
             src={v.sitio}
             sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
             referrerpolicy="no-referrer"
@@ -75,11 +97,15 @@ const vinculo = v.sitio;
                 hidden={i !== 0}
                 target="_blank"
                 rel="noopener"
+                data-en={"Open original image · " + label(texto)}
+                data-attr="aria-label"
                 aria-label={"Abrir imagen original · " + texto}
               >
                 <img
                   src={archivo}
                   alt={texto}
+                  data-attr="alt"
+                  data-en={label(texto)}
                   loading={i === 0 ? "eager" : "lazy"}
                 />
               </a>
@@ -90,7 +116,12 @@ const vinculo = v.sitio;
       {!live && (
         <footer>
           {fotos.length > 1 && (
-            <button aria-label="Anterior" id="prev">
+            <button
+              aria-label="Anterior"
+              data-en="Previous"
+              data-attr="aria-label"
+              id="prev"
+            >
               ←
             </button>
           )}
@@ -99,7 +130,12 @@ const vinculo = v.sitio;
             {fotos[0].texto}
           </span>
           {fotos.length > 1 && (
-            <button aria-label="Siguiente" id="next">
+            <button
+              aria-label="Siguiente"
+              data-en="Next"
+              data-attr="aria-label"
+              id="next"
+            >
               →
             </button>
           )}
@@ -117,19 +153,24 @@ const vinculo = v.sitio;
         document.querySelectorAll<HTMLAnchorElement>(".slides a"),
       );
       let index = 0;
+      if (window.parent !== window)
+        document.querySelector<HTMLElement>(".language")!.hidden = true;
+      function caption() {
+        if (slides.length)
+          document.getElementById("counter")!.textContent =
+            (slides.length > 1
+              ? index + 1 + " / " + slides.length + " · "
+              : "") + slides[index].querySelector("img")!.alt;
+      }
+      window.addEventListener("portfolio-language", caption);
+      caption();
       function change(n: number) {
         if (slides.length < 2) return;
         slides[index].hidden = true;
         index = (index + n + slides.length) % slides.length;
         const slide = slides[index];
         slide.hidden = false;
-        document.getElementById("counter")!.textContent =
-          index +
-          1 +
-          " / " +
-          slides.length +
-          " · " +
-          slide.querySelector("img")!.alt;
+        caption();
       }
       document
         .getElementById("prev")

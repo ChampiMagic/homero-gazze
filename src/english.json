@@ -1,0 +1,191 @@
+{
+  "2fast2furious": {
+    "tipo": "Racing",
+    "objeto": "Red race car",
+    "intro": "A race against the clock.",
+    "historia": "I built a driving game in Unity where players dodge obstacles as the clock runs. How far you get depends on where you position the car and how quickly you react.",
+    "rol": "Game Developer",
+    "detalle": "C# scripts coordinate the obstacles and the timer. Players have to read the road and move the car before a collision.",
+    "aporte": ""
+  },
+  "agents": {
+    "tipo": "Communications · Android",
+    "objeto": "Red pager",
+    "intro": "From the phone to the support dashboard.",
+    "historia": "Notimation Agents connects an Android phone to a support dashboard. The app logs calls and messages and syncs activity. I worked on the interface redesign and visual theme.",
+    "rol": "Android Developer",
+    "detalle": "Agents register a phone with a QR code. The app stores call and message events locally and syncs them with the service.",
+    "aporte": "I updated the theme and screen layouts in AgentCaller, the internal name for the Android app."
+  },
+  "ai-news": {
+    "tipo": "Voice-controlled news",
+    "objeto": "Newspaper",
+    "intro": "Read the news with voice commands.",
+    "historia": "Readers can ask for news by voice and browse a list of articles. Alan AI interprets the request and the React interface presents the results as cards.",
+    "rol": "Frontend Developer",
+    "detalle": "Voice commands trigger actions in the interface, from searching by topic to opening a specific article.",
+    "aporte": ""
+  },
+  "bill-travel": {
+    "tipo": "Travel expenses · Mobile app · 2023",
+    "objeto": "Café del Centro receipt",
+    "intro": "From receipt to expense report.",
+    "historia": "Travelers can record expenses, attach receipts and check their remaining funds. I developed the expense form and the detail view for each transaction.",
+    "rol": "Mobile Developer",
+    "detalle": "Travelers choose a travel fund, enter an amount, date and description, and attach a photo from the camera or gallery. Recording the expense updates the balance. Administrators can approve or reject receipts in the web dashboard.",
+    "aporte": "I also fixed issues with transaction lists and editing, worked on app permissions and configured Android builds with Codemagic."
+  },
+  "bloomaut": {
+    "tipo": "Education · Android and iOS",
+    "objeto": "Orange camcorder",
+    "intro": "From a lesson to your first take.",
+    "historia": "Students use video to practice what they learn from mentors. As a co-founder, I work on the native apps, from course navigation to recording and playing back practice sessions.",
+    "rol": "Co-founder · Mobile Engineer",
+    "detalle": "Mentors organize lessons and activities. Students can prepare a script, record scene by scene and get video feedback. Live sessions and group discussions support the learning process.",
+    "aporte": "I help shape product design, architecture and team coordination. I worked on longer spontaneous recordings on both platforms and improved tutorial playback and audio handling during live sessions on iOS."
+  },
+  "corrientes-viva": {
+    "tipo": "Interactive map",
+    "objeto": "Folded tourist map",
+    "intro": "Explore a city in 3D.",
+    "historia": "Explore the neighborhoods and landmarks of Corrientes. Select a place to read its history and collect the places you discover in an album.",
+    "rol": "Web Developer · 3D Visualization",
+    "detalle": "The project combines urban geometry with local data, connecting 138 neighborhoods to 74 place profiles. Visitors can move from a citywide view to individual landmarks.",
+    "aporte": ""
+  },
+  "daxes": {
+    "tipo": "Digital identity",
+    "objeto": "Gold coin",
+    "intro": "Account-linked codes.",
+    "historia": "The mobile client connects to a wallet, generates a code and waits for confirmation. Users can view and copy the new code alongside earlier ones.",
+    "rol": "Mobile Developer",
+    "detalle": "The app keeps the session active while users switch to their wallet. When they return, it processes the response and updates the code list.",
+    "aporte": ""
+  },
+  "face-recognition": {
+    "tipo": "Mobile experiment",
+    "objeto": "Instant photo",
+    "intro": "The starting point for a prototype.",
+    "historia": "An exploration of facial recognition with Flutter. The repository includes a MobileFaceNet model in TensorFlow Lite format and a starter app. Integration is still pending.",
+    "rol": "Technical exploration",
+    "detalle": "The model file and starter app are separate. The current screen is the Flutter counter and does not perform recognition.",
+    "aporte": ""
+  },
+  "geral": {
+    "tipo": "Online education",
+    "objeto": "Geral’s pink card",
+    "intro": "From the homepage to the first course.",
+    "historia": "The site introduces Geral’s teaching approach, shares student testimonials and guides visitors to the catalog. Course pages help prospective students decide what to learn.",
+    "rol": "Frontend Developer",
+    "detalle": "The homepage introduces the instructor and her method. The catalog organizes the courses returned by the course service.",
+    "aporte": ""
+  },
+  "kantina": {
+    "tipo": "Mobile commerce",
+    "objeto": "Shopping bag",
+    "intro": "From catalog to checkout.",
+    "historia": "Shoppers can browse products and prepare an order. I worked on the mobile app and the API that connects the catalog to image storage and payment processing.",
+    "rol": "Full-Stack Developer",
+    "detalle": "Redux keeps track of the shopper’s selection. The server retrieves products from MongoDB, stores files in S3 and processes payments with Stripe.",
+    "aporte": ""
+  },
+  "laposta": {
+    "tipo": "Events and tickets",
+    "objeto": "Purple ticket",
+    "intro": "A ticket to Santa Ana.",
+    "historia": "The site brings together event details and admission options for Santa Ana, Corrientes. Visitors can compare ticket batches by price and availability.",
+    "rol": "Frontend Developer",
+    "detalle": "Event details are separate from the ticket batches provided by the API, so availability can change independently of the homepage. The event is over and the ticket service is offline. The site remains a visual reference.",
+    "aporte": ""
+  },
+  "ludela": {
+    "tipo": "iOS update",
+    "objeto": "Vintage phone",
+    "intro": "A new release for iPhone.",
+    "historia": "This freelance project involved adapting an existing React Native application for iOS and publishing the update.",
+    "rol": "Freelance Mobile Developer",
+    "detalle": "I worked from an existing release, adapting the app and delivering the new iOS version to the client.",
+    "aporte": ""
+  },
+  "mask-detector": {
+    "tipo": "Computer vision",
+    "objeto": "Blue face mask",
+    "intro": "Classification through the camera.",
+    "historia": "This Flutter prototype captures camera frames and runs an on-device classifier to distinguish scenes with and without a face mask. Labels turn model outputs into readable results.",
+    "rol": "Mobile Developer · Prototype",
+    "detalle": "The app bundles the model and its labels as local assets. The camera screen connects frame capture to on-device classification.",
+    "aporte": ""
+  },
+  "maular": {
+    "tipo": "Education · Mobile app",
+    "objeto": "Mentoring notebook",
+    "intro": "A video introduction for a mentoring application.",
+    "historia": "Maular helps teachers find mentorships in real classrooms. I coordinated the project and worked on recording, previewing and controlling video introductions.",
+    "rol": "Project Manager · Mobile Developer",
+    "detalle": "Teachers complete a profile and record a video introduction. They can review or retake it before uploading it and submitting their profile for review.",
+    "aporte": "I fixed recording issues, enabled playback controls on profiles and helped prepare the iOS project. The live site shows the public mentoring page. My work focused on the mobile app."
+  },
+  "mikkabook": {
+    "tipo": "Animated storytelling",
+    "objeto": "Illustrated book",
+    "intro": "A story built scene by scene.",
+    "historia": "An animation project built in Unity. A title screen leads into a story paced by transitions between scenes.",
+    "rol": "Interactive Animation",
+    "detalle": "The project uses Unity scenes and components to organize the presentation and transitions between moments in the story.",
+    "aporte": ""
+  },
+  "nequi": {
+    "tipo": "Finance prototype",
+    "objeto": "Purple card",
+    "intro": "Balance and account activity.",
+    "historia": "This freelance project recreates mobile wallet navigation. The home screen highlights the available balance and tabs lead to account activity.",
+    "rol": "Freelance Mobile Developer",
+    "detalle": "The prototype explores navigation and visual hierarchy across balance and transaction screens. This independent clone is unaffiliated with Nequi.",
+    "aporte": ""
+  },
+  "scrumit": {
+    "tipo": "Sports · Mobile app",
+    "objeto": "Rugby ball",
+    "intro": "Follow your rugby club throughout the season.",
+    "historia": "Scrumit brings together schedules, scores and club news. I worked on mobile navigation and how the app communicates service errors to club members.",
+    "rol": "Mobile Developer",
+    "detalle": "Members choose a club to see upcoming matches, standings and news for their division. They can also explore club history and contact details.",
+    "aporte": "I centralized API messages using Redux middleware, updated password recovery screens and worked on navigation to events and posts."
+  },
+  "small": {
+    "tipo": "Campaigns and finance",
+    "objeto": "Leather wallet",
+    "intro": "Two products, one project overview.",
+    "historia": "Small helps users manage campaigns and social accounts on the web. Small Wallet lets them check balances by currency, find contacts and prepare withdrawals on mobile.",
+    "rol": "Frontend and Mobile Developer",
+    "detalle": "Small manages access to campaign tools through a web session. In the wallet, the available balance and selected currency give context to each operation. The two products are presented together.",
+    "aporte": ""
+  },
+  "soulflow": {
+    "tipo": "Scheduling and reservations",
+    "objeto": "Lotus flower",
+    "intro": "A spot in the next class.",
+    "historia": "An installable web app brings together studio schedules and student bookings. Students browse classes and times while studio staff manage the schedule from a dedicated profile.",
+    "rol": "Full-Stack Developer",
+    "detalle": "The data model links users, classes and reservations. Permissions separate staff and student tasks, and payment integration supports registration.",
+    "aporte": ""
+  },
+  "uber": {
+    "tipo": "Ride booking",
+    "objeto": "Yellow taxi",
+    "intro": "The start of a trip.",
+    "historia": "A mobility prototype exploring account access and trip screens. The Expo mobile app uses Clerk for identity management.",
+    "rol": "Mobile Developer · Prototype",
+    "detalle": "Sign-in and trip screens establish the first steps of the passenger experience. This is a partial prototype.",
+    "aporte": ""
+  },
+  "uniswap": {
+    "tipo": "Token exchange",
+    "objeto": "Faceted gemstone",
+    "intro": "Two assets and a quote.",
+    "historia": "An experimental interface for checking balances and preparing token swaps. Users choose the assets to send and receive before reviewing the transaction.",
+    "rol": "Web3 Frontend Developer",
+    "detalle": "Data queries and contract interfaces represent assets and operations in the browser. The project explores the client side of a swap.",
+    "aporte": ""
+  }
+}

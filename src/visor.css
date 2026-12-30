@@ -253,3 +253,6 @@ button:hover {
     width: min(94vw, calc((100dvh - 170px) * 1.6), 1720px);
   }
 }
+header .language[hidden]{display:none}
+header .language{margin-left:auto;z-index:1}
+@media(max-width:600px){header{gap:4px;font-size:12px}header .language span{padding:3px;font-size:12px}header .language svg{display:none}}

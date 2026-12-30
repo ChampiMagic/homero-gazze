@@ -1,3 +1,4 @@
+import { useEnglish } from "./idioma";
 import type { Proyecto } from "./catalogo";
 import { animate } from "motion/mini";
 import React, { useLayoutEffect, useRef } from "react";
@@ -20,6 +21,7 @@ export function Cajon({
   abrir: (i: number) => void;
   cerrar: () => void;
 }) {
+  const en = useEnglish();
   const dialogo = useRef<HTMLDialogElement>(null);
   const cerrando = useRef(false);
 
@@ -91,26 +93,52 @@ export function Cajon({
       <section className="interior">
         <div className="cabecera-cajon">
           <div>
-            <h2 id="titulo-cajon">Cajón de recuerdos</h2>
+            <h2 id="titulo-cajon">
+              {en ? "Keepsake drawer" : "Cajón de recuerdos"}
+            </h2>
             <span>
               {guardados.length}{" "}
-              {guardados.length === 1 ? "proyecto" : "proyectos"}
+              {guardados.length === 1
+                ? en
+                  ? "project"
+                  : "proyecto"
+                : en
+                  ? "projects"
+                  : "proyectos"}
             </span>
           </div>
-          <button aria-label="Cerrar cajón y volver a la mesa" onClick={volver}>
-            <span>Volver a la mesa</span>
+          <button
+            aria-label={
+              en
+                ? "Close drawer and return to desk"
+                : "Cerrar cajón y volver a la mesa"
+            }
+            onClick={volver}
+          >
+            <span>{en ? "Back to desk" : "Volver a la mesa"}</span>
             <XIcon weight="bold" />
           </button>
         </div>
         {categorias.length > 0 && (
-          <div className="filtros" role="group" aria-label="Filtrar proyectos">
+          <div
+            className="filtros"
+            role="group"
+            aria-label={en ? "Filter projects" : "Filtrar proyectos"}
+          >
             {["Todos", ...categorias].map((c) => (
               <button
                 key={c}
                 aria-pressed={filtro === c}
                 onClick={() => filtrar(c)}
               >
-                {c}
+                {en
+                  ? ((
+                      { Todos: "All", Juegos: "Games", IA: "AI" } as Record<
+                        string,
+                        string
+                      >
+                    )[c] ?? c)
+                  : c}
               </button>
             ))}
           </div>

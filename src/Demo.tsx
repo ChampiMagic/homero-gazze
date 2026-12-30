@@ -1,3 +1,4 @@
+import { useEnglish } from "./idioma";
 import { useEffect, useRef } from "react";
 
 export function Demo({
@@ -9,6 +10,7 @@ export function Demo({
   nombre: string;
   volver: () => void;
 }) {
+  const en = useEnglish();
   const dialog = useRef<HTMLDialogElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   useEffect(() => {
@@ -31,14 +33,18 @@ export function Demo({
     <dialog
       className="demo-integrada"
       ref={dialog}
-      aria-label={"Vista de " + nombre}
+      aria-label={(en ? "Preview of " : "Vista de ") + nombre}
       onCancel={(e) => {
         e.preventDefault();
         volver();
       }}
       onKeyDown={(e) => e.stopPropagation()}
     >
-      <iframe ref={frame} title={"Vista de " + nombre} src={url} />
+      <iframe
+        ref={frame}
+        title={(en ? "Preview of " : "Vista de ") + nombre}
+        src={url}
+      />
     </dialog>
   );
 }

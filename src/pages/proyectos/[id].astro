@@ -1,5 +1,7 @@
 ---
-import { accion } from "../../visor";
+import Selector from "../../Selector.astro";
+import { translation } from "../../idioma";
+import { accion, label } from "../../visor";
 import { Stack } from "../../Stack";
 import Layout from "../../Layout.astro";
 import { getCollection, render } from "astro:content";
@@ -13,12 +15,26 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const p = entry.data;
+const en = translation(entry.id);
+const links = Array.from(
+  (entry.body ?? "").matchAll(/\[([^\]]+)\]\((https:\/\/[^)]+)\)/g),
+  ([, text, url]) => ({
+    text:
+      text === "Ver código en GitHub"
+        ? "View code on GitHub"
+        : text === "Perfil profesional en Workana"
+          ? "Workana profile"
+          : text,
+    url,
+  }),
+);
 const image = "/objetos/" + entry.id + ".webp";
 const description =
   (p.ejemplo ? "Ejemplo ficticio. " : "") + p.intro + " " + p.rol + ".";
 ---
 
 <Layout
+  englishTitle={p.nombre + " · " + en.tipo + " — " + perfil.completo}
   title={p.nombre + " · " + p.tipo + " — " + perfil.completo}
   description={description}
   image={image}
@@ -38,34 +54,71 @@ const description =
 >
   <main class="lectura">
     <nav>
-      <a href="/">← Mesa</a>
-      <a href="/proyectos/">Todos los proyectos</a>
+      <a href="/" data-en="← Desk">
+        ← Mesa
+      </a>
+      <a href="/proyectos/" data-en="All projects">
+        Todos los proyectos
+      </a>
+      <Selector />
     </nav>
     <article>
-      <img class="pieza" src={image} alt={p.objeto} />
-      <small>
+      <img
+        class="pieza"
+        src={image}
+        alt={p.objeto}
+        data-attr="alt"
+        data-en={en.objeto}
+      />
+      <small data-en={en.tipo}>
         {p.tipo}
         {p.ejemplo && " · Ejemplo ficticio"}
       </small>
       <h1>{p.nombre}</h1>
-      <h2>{p.intro}</h2>
-      <p>{p.historia}</p>
+      <h2 data-en={en.intro}>{p.intro}</h2>
+      <p data-en={en.historia}>{p.historia}</p>
       <p>
-        <strong>Rol</strong> · {p.rol}
+        <strong data-en="Role">Rol</strong> ·{" "}
+        <span data-en={en.rol}>{p.rol}</span>
       </p>
       {p.stack && <Stack value={p.stack} />}
       {p.visor && (
-        <a class="probar" href={"/demos/" + entry.id + "/"}>
+        <a
+          class="probar"
+          data-en={accion(p.visor, true) + " ↗"}
+          href={"/demos/" + entry.id + "/"}
+        >
           {accion(p.visor)} ↗
         </a>
       )}
       {p.visor?.sitio && (
         <p>
-          <a href={p.visor.sitio}>{p.visor.fuente} ↗</a>
+          <a href={p.visor.sitio} data-en={label(p.visor.fuente) + " ↗"}>
+            {p.visor.fuente} ↗
+          </a>
         </p>
       )}
-      <Content />
+      <div data-only="es">
+        <Content />
+      </div>
+      <div data-only="en">
+        <h3>About the project</h3>
+        <p>{en.detalle}</p>
+        {en.aporte && (
+          <>
+            <h3>My contribution</h3>
+            <p>{en.aporte}</p>
+          </>
+        )}
+        {links.map((l) => (
+          <p>
+            <a href={l.url}>{l.text}</a>
+          </p>
+        ))}
+      </div>
     </article>
-    <a href="/">{perfil.completo} · Lo que guardo</a>
+    <a href="/" data-en={perfil.completo + " · What I Keep"}>
+      {perfil.completo} · Lo que guardo
+    </a>
   </main>
 </Layout>

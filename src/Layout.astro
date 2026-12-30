@@ -1,4 +1,5 @@
 ---
+import Idioma from "./Idioma.astro";
 import "./styles.css";
 import "./stack.css";
 import { perfil } from "./perfil";
@@ -6,6 +7,7 @@ interface Props {
   title: string;
   description: string;
   image?: string;
+  englishTitle?: string;
   schema: Record<string, unknown>;
 }
 const {
@@ -22,7 +24,7 @@ const data = {
   description,
   url,
   image: cover,
-  inLanguage: "es-AR",
+  inLanguage: ["es-AR", "en"],
   ...schema,
 };
 ---
@@ -30,10 +32,11 @@ const data = {
 <!doctype html>
 <html lang="es-AR">
   <head>
+    <Idioma />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#ffe682" />
-    <title>{title}</title>
+    <title data-en={Astro.props.englishTitle}>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/objetos/logo.webp" />
     <link rel="canonical" href={url} />

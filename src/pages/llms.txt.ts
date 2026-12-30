@@ -1,3 +1,4 @@
+import { profile } from "../idioma";
 import type { APIRoute } from "astro";
 import { catalogo } from "../catalogo";
 import { perfil } from "../perfil";
@@ -6,7 +7,7 @@ export const GET: APIRoute = async ({ site }) => {
   const lineas = [
     "# " + perfil.completo + " — Lo que guardo",
     "",
-    "> Portfolio interactivo en español. Cada ficha detalla el alcance del proyecto.",
+    "> Portfolio interactivo en español e inglés. Cada ficha detalla el alcance del proyecto.",
     "",
     perfil.titulo + " · " + perfil.ubicacion,
     perfil.bio,
@@ -18,6 +19,12 @@ export const GET: APIRoute = async ({ site }) => {
     ...perfil.cv.map(
       (c) => "- [CV · " + c.idioma + "](" + new URL(c.url, site) + ")",
     ),
+    "",
+    "## English",
+    profile.bio,
+    profile.producto,
+    profile.experiencia,
+    profile.busqueda,
     "",
     "## Contacto",
     perfil.mail,
