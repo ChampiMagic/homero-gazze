@@ -1,0 +1,74 @@
+<div class="entrada" aria-hidden="true">
+  <img src="/objetos/logo.webp" width="82" height="82" alt="" />
+  <strong>Homero Gazze</strong>
+</div>
+<script is:inline>
+  (() => {
+    const el = document.currentScript.previousElementSibling;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    try {
+      if (sessionStorage.getItem("portfolio.intro")) return;
+      sessionStorage.setItem("portfolio.intro", "1");
+    } catch {}
+    el.classList.add("show");
+    el.addEventListener("animationend", (e) => {
+      if (e.target === el) el.remove();
+    });
+  })();
+</script>
+<style>
+  .entrada {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: #ffe682 url("/mesa.webp");
+    place-content: center;
+    justify-items: center;
+    gap: 15px;
+    pointer-events: none;
+    font:
+      900 32px Outfit,
+      sans-serif;
+    letter-spacing: -0.04em;
+  }
+  .entrada.show {
+    display: grid;
+    animation: reveal 1.2s ease both;
+  }
+  .entrada.show img {
+    animation: stamp 0.85s cubic-bezier(0.2, 0.8, 0.3, 1.25) both;
+  }
+  .entrada:after {
+    content: "";
+    background: #171309;
+    height: 3px;
+    width: 100%;
+    transform-origin: left;
+    animation: draw 0.85s ease both;
+  }
+  @keyframes stamp {
+    from {
+      transform: scale(0.25) rotate(-90deg);
+      opacity: 0;
+    }
+    to {
+      transform: rotate(10deg);
+    }
+  }
+  @keyframes draw {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes reveal {
+    0%,
+    72% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+</style>

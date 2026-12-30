@@ -1,4 +1,5 @@
 ---
+import Entrada from "../Entrada.astro";
 import Selector from "../Selector.astro";
 import Layout from "../Layout.astro";
 import { App } from "../App";
@@ -26,6 +27,7 @@ const proyectos = await catalogo();
     hasPart: new URL("/proyectos/", Astro.site).href,
   }}
 >
+  <Entrada />
   <div class="home-language">
     <Selector />
   </div>
