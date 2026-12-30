@@ -10,7 +10,7 @@ export const perfil = {
     ["Backend", "Node.js · APIs REST · MongoDB · PostgreSQL"],
   ],
   trayectoria: [
-    ["2026 – Hoy", "Bloomaut", "Cofundador y desarrollador"],
+    ["2026 – 2027", "Bloomaut", "Cofundador y desarrollador"],
     ["2025 – 2026", "Freelance", "Desarrollo móvil y full stack"],
     ["2023 – 2024", "nenes.io", "Líder de desarrollo móvil"],
     ["2022 – 2023", "Notimation", "Desarrollador móvil"],
