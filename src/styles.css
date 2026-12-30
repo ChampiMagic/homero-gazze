@@ -265,3 +265,4 @@ dialog[open]:has(>.con-demo){animation:none}
 @media(max-width:700px){.filtros{gap:4px}.filtros button{padding:.38em .7em}.archivo strong{font-size:5.5cqw}}
 .con-demo h2{overflow-wrap:anywhere}
 [data-project=small] h2,[data-project=geral] h2,[data-project="2fast2furious"] h2{font-size:clamp(34px,4.1vw,59px)}
+@media(max-width:500px){.filtros{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.filtros button{padding:.35em .25em;min-height:34px}}

@@ -1,4 +1,4 @@
-import { useState, useEffect, type ReactNode } from "react";
+import { useState, useEffect, useRef, type ReactNode } from "react";
 import {
   WalletIcon,
   FlowerLotusIcon,
@@ -209,7 +209,21 @@ function Small(s: Steps) {
       <Hero label="Small · Campañas">Verano en la costa</Hero>
       <p>Redes sociales · 3 publicaciones</p>
       {!step ? (
-        <Action onClick={() => next(1)}>Abrir campaña</Action>
+        <>
+          <div className="campaign-stats">
+            <b>Alcance de la semana</b>
+            <strong>2.480 personas</strong>
+            <div aria-hidden="true">
+              {[31, 48, 42, 72, 59, 90, 74].map((h, i) => (
+                <span key={i}>
+                  <i style={{ height: h + "%" }} />
+                  {"LMXJVSD"[i]}
+                </span>
+              ))}
+            </div>
+          </div>
+          <Action onClick={() => next(1)}>Abrir campaña</Action>
+        </>
       ) : (
         <>
           <Result>Calendario editorial</Result>
@@ -857,6 +871,7 @@ function Race({ mark }: Steps) {
   const barriers = [1, 0, 2],
     round = Math.floor(tick / 20),
     running = tick >= 0 && !lost && round < 3;
+  const laneRef = useRef(1);
   useEffect(() => {
     if (!running) return;
     function key(e: KeyboardEvent) {
@@ -866,21 +881,23 @@ function Race({ mark }: Steps) {
       }
     }
     window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  });
+  useEffect(() => {
+    if (!running) return;
     const timer = setTimeout(() => {
-      if (tick % 20 === 19 && lane === barriers[round]) crash(true);
+      if (tick % 20 === 19 && laneRef.current === barriers[round]) crash(true);
       else {
         time(tick + 1);
         if (tick === 59) mark(2);
       }
     }, 135);
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("keydown", key);
-    };
-  });
+    return () => clearTimeout(timer);
+  }, [tick, running]);
   function steer(d: number) {
     const target = Math.max(0, Math.min(2, lane + d));
     if (target !== lane) {
+      laneRef.current = target;
       move(target);
       mark(1);
     }
@@ -921,6 +938,7 @@ function Race({ mark }: Steps) {
       ) : (
         <Action
           onClick={() => {
+            laneRef.current = 1;
             move(1);
             time(0);
             crash(false);

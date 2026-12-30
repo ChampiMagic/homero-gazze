@@ -699,3 +699,69 @@
   justify-content: center;
   font-size: 7cqw;
 }
+.campaign-stats {
+  padding: 5cqw;
+  background: white;
+  border: 1px solid #263b351c;
+  border-radius: 4cqw;
+  margin: 4cqw 0;
+}
+.campaign-stats strong {
+  display: block;
+  font: 700 6.4cqw Outfit;
+  color: var(--accent);
+  margin-top: 1cqw;
+}
+.campaign-stats div {
+  display: flex;
+  gap: 2cqw;
+  height: 30cqw;
+  margin-top: 3cqw;
+}
+.campaign-stats span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: end;
+  align-items: center;
+  font-size: 3cqw;
+}
+.campaign-stats i {
+  width: 88%;
+  background: #86c9ab;
+  border-radius: 1.2cqw;
+  margin-bottom: 1.4cqw;
+}
+.campaign-stats span:nth-child(6) i {
+  background: var(--accent);
+}
+.track strong {
+  padding: 2cqw 3cqw;
+  background: #15161ae8;
+  border-radius: 2cqw;
+}
+.track b {
+  border-inline: 1.3cqw solid #fa7352;
+  background: linear-gradient(#1a2130 15%, #bc1818 15% 88%, #1a2130 88%);
+}
+.track i {
+  transition: none;
+}
+.uber .memory-hero {
+  background:
+    repeating-linear-gradient(120deg, transparent 0 12cqw, #fff1 12cqw 13cqw),
+    repeating-linear-gradient(30deg, #1e3433 0 8cqw, #ffffff29 8cqw 9cqw),
+    #1e3433;
+}
+.nequi .memory-hero {
+  background: linear-gradient(125deg, #35134b, #991b96);
+  min-height: 53cqw;
+}
+.ai-news .memory-hero {
+  background: #182035;
+  border-radius: 1cqw;
+  border-top: 2cqw solid #ea6633;
+}
+.ai-news .memory-hero strong {
+  font-family: Georgia, serif;
+}
