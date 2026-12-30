@@ -8,7 +8,10 @@ export const perfil = {
     ["Mobile", "Kotlin · Jetpack Compose · SwiftUI · React Native"],
     ["Frontend", "React · Next.js · TypeScript"],
     ["Backend", "Node.js · APIs REST · MongoDB · PostgreSQL"],
-    ["IA aplicada", "OpenAI API · TensorFlow Lite · Alan AI"],
+    [
+      "Desarrollo de IA",
+      "Python · NumPy · OpenAI API · LangChain · Whisper · TensorFlow Lite · Alan AI",
+    ],
   ],
   trayectoria: [
     ["2026 – 2027", "Bloomaut", "Cofundador y desarrollador"],

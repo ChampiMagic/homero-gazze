@@ -27,7 +27,7 @@ export const profile = {
   busqueda:
     "I’m looking for remote mobile and full-stack development opportunities, both full-time and on contract.",
   areas: perfil.areas.map(([a, b]) => [
-    a === "IA aplicada" ? "Applied AI" : a,
+    a === "Desarrollo de IA" ? "AI Development" : a,
     b.replace("APIs REST", "REST APIs"),
   ]),
   trayectoria: perfil.trayectoria.map(([date, place], i) => [
